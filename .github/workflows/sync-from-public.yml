@@ -1,100 +1,97 @@
-name: Sync from talent-supply-hub-public
+name: Sync from packaged public release
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/10 * * * *"
 
 permissions:
   contents: write
 
 concurrency:
-  group: sync-from-public
+  group: sync-packaged-public-release
   cancel-in-progress: true
 
 jobs:
   sync-main:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout target repo
+      - name: Checkout target repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Apply source and published content updates
+
+      - name: Download source overlay
         run: |
           set -euo pipefail
-          tmpdir="$(mktemp -d)"
-          echo "6a6a9b7f79d8082f4394963730c7e5a65ca1e74b42ffb088d781237e91cdff6d  release-content-20261124.zip" | sha256sum --check
-          unzip -q release-content-20261124.zip -d "$tmpdir/release"
-          echo "696098a241adc6914a69cafbb19597875de9b7d7d824d853ddc88989defcbb07  release-ip-winter-20261124.zip" | sha256sum --check
-          rm -f "$tmpdir/release"/pages/static/js/async/page.*
-          unzip -qo release-ip-winter-20261124.zip -d "$tmpdir/release"
-          echo "6cf754c74c0edb3ffc7c03e28736a586ef4697ade95a447dbecd6e19130b4db9  release-performance-20261124.zip" | sha256sum --check
-          rm -f "$tmpdir/release"/pages/static/js/async/page.*
-          unzip -qo release-performance-20261124.zip -d "$tmpdir/release"
-          echo "02516d8354cde65edd95a7ed6b9646fdd0ff12fa707fc72fc4e68a3ded755f37  release-education-20261124.zip" | sha256sum --check
-          rm -f "$tmpdir/release"/pages/static/js/async/page.*
-          unzip -qo release-education-20261124.zip -d "$tmpdir/release"
-          echo "ad154bd92ddef4a61c3147f68b07c481248fc2acac88281921bafc00503ef3bb  release-agency-resilience-20261125.zip" | sha256sum --check
-          rm -f "$tmpdir/release"/pages/static/js/async/page.*
-          unzip -qo release-agency-resilience-20261125.zip -d "$tmpdir/release"
-          git clone --depth=1 https://github.com/shiyuecheng34-hue/talent-supply-hub-public.git "$tmpdir/source"
-          rsync -a --delete --exclude ".git" --exclude ".github/workflows/sync-from-public.yml" --exclude "release-content-20261124.zip" --exclude "release-ip-winter-20261124.zip" --exclude "release-performance-20261124.zip" --exclude "release-education-20261124.zip" --exclude "release-agency-resilience-20261125.zip" "$tmpdir/source/" ./
-          rsync -a "$tmpdir/release/source/" ./
+          export GH_TOKEN="$GITHUB_TOKEN"
+          mkdir -p /tmp/release
+          gh release download v20261202.2 \
+            --repo jingxuandaren/talent-supply-hub-v2 \
+            --pattern source-overlay-20261202.zip \
+            --dir /tmp/release \
+            --clobber
+          echo "ab067794e9ceffb70dacd9b6743d3de3cf91b2eab811097524341eb4bc5ed2fa  /tmp/release/source-overlay-20261202.zip" | sha256sum --check
+          unzip -q /tmp/release/source-overlay-20261202.zip -d /tmp/release/source
+
+      - name: Synchronize main branch
+        run: |
+          set -euo pipefail
+          rsync -a /tmp/release/source/ ./
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "同步达人团双旦IP与节点导出规则"
-            git push origin HEAD:main
+          if git diff --cached --quiet; then
+            echo "No changes to sync on main"
+            exit 0
           fi
+          git commit -m "同步精选达人公网最新源码与报名模块"
+          git push origin HEAD:main
 
   sync-pages:
     needs: sync-main
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout target repo
+      - name: Checkout target repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Publish updated Pages with cached avatars
+
+      - name: Download Pages package
+        run: |
+          set -euo pipefail
+          export GH_TOKEN="$GITHUB_TOKEN"
+          mkdir -p /tmp/release
+          gh release download v20261202.2 \
+            --repo jingxuandaren/talent-supply-hub-v2 \
+            --pattern release-pages-20261202.zip \
+            --dir /tmp/release \
+            --clobber
+          echo "15e5ea50c4b9a1e01e4b99cfb473e445f72f1499c6701c5f14ced8dbfe4595a7  /tmp/release/release-pages-20261202.zip" | sha256sum --check
+          mkdir -p /tmp/release/pages
+          unzip -q /tmp/release/release-pages-20261202.zip -d /tmp/release/pages
+
+      - name: Publish GitHub Pages branch
         run: |
           set -euo pipefail
           tmpdir="$(mktemp -d)"
-          echo "6a6a9b7f79d8082f4394963730c7e5a65ca1e74b42ffb088d781237e91cdff6d  release-content-20261124.zip" | sha256sum --check
-          unzip -q release-content-20261124.zip -d "$tmpdir/release"
-          echo "696098a241adc6914a69cafbb19597875de9b7d7d824d853ddc88989defcbb07  release-ip-winter-20261124.zip" | sha256sum --check
-          rm -f "$tmpdir/release"/pages/static/js/async/page.*
-          unzip -qo release-ip-winter-20261124.zip -d "$tmpdir/release"
-          echo "6cf754c74c0edb3ffc7c03e28736a586ef4697ade95a447dbecd6e19130b4db9  release-performance-20261124.zip" | sha256sum --check
-          rm -f "$tmpdir/release"/pages/static/js/async/page.*
-          unzip -qo release-performance-20261124.zip -d "$tmpdir/release"
-          echo "02516d8354cde65edd95a7ed6b9646fdd0ff12fa707fc72fc4e68a3ded755f37  release-education-20261124.zip" | sha256sum --check
-          rm -f "$tmpdir/release"/pages/static/js/async/page.*
-          unzip -qo release-education-20261124.zip -d "$tmpdir/release"
-          echo "ad154bd92ddef4a61c3147f68b07c481248fc2acac88281921bafc00503ef3bb  release-agency-resilience-20261125.zip" | sha256sum --check
-          rm -f "$tmpdir/release"/pages/static/js/async/page.*
-          unzip -qo release-agency-resilience-20261125.zip -d "$tmpdir/release"
-          git clone --depth=1 --branch gh-pages https://github.com/shiyuecheng34-hue/talent-supply-hub-public.git "$tmpdir/source"
-          git clone --depth=1 https://github.com/shiyuecheng34-hue/talent-supply-hub-public.git "$tmpdir/source-main"
-          rsync -a "$tmpdir/release/source/" "$tmpdir/source-main/"
-          rm -f "$tmpdir/source"/static/js/async/page.* "$tmpdir/source"/static/js/main.* "$tmpdir/source"/static/js/625.*
-          rsync -a "$tmpdir/release/pages/" "$tmpdir/source/"
-          git fetch origin gh-pages:gh-pages
-          git worktree add "$tmpdir/target" gh-pages
-          mkdir -p "$tmpdir/cache/avatars"
-          cd "$tmpdir/target"
-          if [ -d avatars ]; then cp -a avatars/. "$tmpdir/cache/avatars/"; fi
-          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          rsync -a --delete --exclude ".git" "$tmpdir/source/" ./
-          touch .nojekyll
-          mkdir -p avatars
-          cp -a "$tmpdir/cache/avatars/." avatars/
-          python3 "$tmpdir/source-main/scripts/prepare_public_release.py" --dist "$tmpdir/target" --source-dir "$tmpdir/source-main/src/data"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages:gh-pages
+            git worktree add "$tmpdir/site" gh-pages
+          else
+            git worktree add --detach "$tmpdir/site"
+            cd "$tmpdir/site"
+            git switch --orphan gh-pages
+            cd - >/dev/null
+          fi
+          find "$tmpdir/site" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          rsync -a --delete --exclude ".git" /tmp/release/pages/ "$tmpdir/site/"
+          touch "$tmpdir/site/.nojekyll"
+          cd "$tmpdir/site"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "发布双旦海报等高布局与达人团更新"
-            git push origin HEAD:gh-pages
+          if git diff --cached --quiet; then
+            echo "No changes to sync on gh-pages"
+            exit 0
           fi
+          git commit -m "发布精选达人公网最新页面"
+          git push origin HEAD:gh-pages
