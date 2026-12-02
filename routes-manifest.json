@@ -14,11 +14,11 @@
         "./static/js/lib-router.522bf1e69f.js",
         "./static/js/lib-polyfill.db2a6f71b3.js",
         "./static/js/625.4a701a41b1.js",
-        "./static/css/main.e4cf1afab8.css",
+        "./static/css/main.1deb6fcb5d.css",
         "./static/js/main.9c5dafcbff.js"
       ],
       "referenceCssAssets": [
-        "./static/css/main.e4cf1afab8.css"
+        "./static/css/main.1deb6fcb5d.css"
       ]
     },
     "page": {
@@ -26,7 +26,7 @@
         807
       ],
       "assets": [
-        "./static/js/async/page.0152d5f26f.js"
+        "./static/js/async/page.a102160091.js"
       ],
       "referenceCssAssets": []
     }
