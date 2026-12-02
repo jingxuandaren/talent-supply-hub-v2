@@ -22,14 +22,12 @@ jobs:
       - name: Download source overlay
         run: |
           set -euo pipefail
-          export GH_TOKEN="$GITHUB_TOKEN"
           mkdir -p /tmp/release
-          gh release download v20261202.2 \
-            --repo jingxuandaren/talent-supply-hub-v2 \
-            --pattern source-overlay-20261202.zip \
-            --dir /tmp/release \
-            --clobber
+          curl -fL --retry 3 \
+            -o /tmp/release/source-overlay-20261202.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261202.2/source-overlay-20261202.zip
           echo "ab067794e9ceffb70dacd9b6743d3de3cf91b2eab811097524341eb4bc5ed2fa  /tmp/release/source-overlay-20261202.zip" | sha256sum --check
+          mkdir -p /tmp/release/source
           unzip -q /tmp/release/source-overlay-20261202.zip -d /tmp/release/source
 
       - name: Synchronize main branch
@@ -58,13 +56,10 @@ jobs:
       - name: Download Pages package
         run: |
           set -euo pipefail
-          export GH_TOKEN="$GITHUB_TOKEN"
           mkdir -p /tmp/release
-          gh release download v20261202.2 \
-            --repo jingxuandaren/talent-supply-hub-v2 \
-            --pattern release-pages-20261202.zip \
-            --dir /tmp/release \
-            --clobber
+          curl -fL --retry 3 \
+            -o /tmp/release/release-pages-20261202.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261202.2/release-pages-20261202.zip
           echo "15e5ea50c4b9a1e01e4b99cfb473e445f72f1499c6701c5f14ced8dbfe4595a7  /tmp/release/release-pages-20261202.zip" | sha256sum --check
           mkdir -p /tmp/release/pages
           unzip -q /tmp/release/release-pages-20261202.zip -d /tmp/release/pages
