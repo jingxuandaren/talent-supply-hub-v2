@@ -1764,6 +1764,25 @@ footer {
   }
 }
 
+/* 行业模块横幅：整体使用设计图，去掉原渐变容器的内边距与最小高度，图片按原比例自适应。 */
+.module-banner.banner-industry-image {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  margin-bottom: 28px;
+  background: transparent;
+  border-color: rgba(54, 157, 238, 0.18);
+}
+.module-banner.banner-industry-image::after {
+  content: none;
+}
+.module-banner-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* 最新需求：日化 / 游戏外框共用网格行高，不再将游戏独立锁定为 384px。 */
 .ip-card.amber,
 .ip-card.ip-game-card {

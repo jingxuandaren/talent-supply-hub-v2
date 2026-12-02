@@ -7,7 +7,7 @@ import {
   Star,
   UsersRound,
 } from 'lucide-react';
-import { IndustryShareDonut } from './IndustryShareDonut';
+import industryBannerImage from '../assets/industry-hero-banner-20261202.png';
 
 export type ModuleKey =
   | 'industry'
@@ -90,6 +90,21 @@ export function ModuleBanner({
 }) {
   const info = introductions[module];
   const Icon = info.icon;
+  // 行业模块横幅改为设计图整体呈现，不再渲染文案与行业占比环形图。
+  if (module === 'industry') {
+    return (
+      <section
+        className="hero module-banner banner-industry-image enter"
+        aria-label="行业模块介绍"
+      >
+        <img
+          className="module-banner-image"
+          src={industryBannerImage}
+          alt="行业精选达人：覆盖 12 大重点行业，73,138 位精选达人，12 个行业供给占比"
+        />
+      </section>
+    );
+  }
   return (
     <section
       className={`hero module-banner banner-${module} enter`}
@@ -100,7 +115,7 @@ export function ModuleBanner({
         <span className="hero-kicker">{info.kicker}</span>
         <h1>{info.title}</h1>
         <p>{info.description}</p>
-        {module !== 'node' && module !== 'ip' && module !== 'industry' && (
+        {module !== 'node' && module !== 'ip' && (
           <div className="hero-actions">
             <button
               onClick={() =>
@@ -120,12 +135,7 @@ export function ModuleBanner({
           </div>
         )}
       </div>
-      {module === 'industry' ? (
-        <div className="module-decoration industry-share-decoration">
-          <IndustryShareDonut />
-          <span>{INDUSTRY_OPTIONS.length} 个行业供给占比</span>
-        </div>
-      ) : module !== 'node' ? (
+      {module !== 'node' ? (
         <div className="module-decoration" aria-hidden="true">
           <Icon size={76} strokeWidth={1.2} />
           <span>{info.detail}</span>
