@@ -1363,6 +1363,7 @@ main {
 }
 
 .team-cover {
+  flex: none;
   margin: 0;
   height: 176px;
   overflow: hidden;
@@ -2350,4 +2351,345 @@ footer {
   min-height: auto;
   padding-top: 24px;
   padding-bottom: 24px;
+}
+
+/* ===== 超宽横幅封面：同图模糊底衬 + 完整含入，保证文字不被裁切 ===== */
+.team-cover-wide {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    135deg,
+    rgba(8, 60, 130, 0.55),
+    rgba(3, 18, 43, 0.9)
+  );
+}
+
+.team-cover-wide .team-cover-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(16px) brightness(0.48) saturate(1.15);
+  transform: scale(1.18);
+}
+
+.team-cover-wide .team-cover-main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 8px 12px;
+}
+
+/* ===== 同排等高配对：衣橱有答案 × 优质成分研究院（两张 wideCover 卡）=====
+   数据顺序保证二者在桌面双列栅格中相邻并落在同一行；
+   此处显式锁定跨度与封面高度，避免后续通用规则调整导致错排或封面不等高。 */
+.team-card-wide-pair .team-cover {
+  height: auto;
+  background: transparent;
+}
+
+.team-card-wide-pair .team-cover-fill {
+  display: none;
+}
+
+.team-card-wide-pair .team-cover-main {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  padding: 0;
+}
+
+@media (min-width: 960px) {
+  .team-card-wide-pair {
+    grid-column: span 6;
+  }
+}
+
+.team-link-row {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.team-link-row .team-link {
+  margin-top: 0;
+}
+
+.team-link-form {
+  border-color: rgba(68, 225, 184, 0.42);
+  background: rgba(20, 120, 98, 0.22);
+  color: #bdf3e3;
+}
+
+.team-link-form:hover {
+  border-color: rgba(68, 225, 184, 0.72);
+  background: rgba(68, 225, 184, 0.16);
+}
+
+/* ===== 精选达人案例报名模块 ===== */
+.signup-module .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.signup-doc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(77, 150, 238, 0.32);
+  background: rgba(8, 60, 130, 0.28);
+  color: #cfe8ff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.signup-doc-btn:hover {
+  border-color: rgba(49, 216, 245, 0.55);
+  background: rgba(49, 216, 245, 0.12);
+}
+
+.signup-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 24px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: radial-gradient(
+      circle at 88% 0%,
+      rgba(49, 216, 245, 0.12),
+      transparent 46%
+    ), rgba(8, 38, 77, 0.68);
+}
+
+.signup-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(68, 225, 184, 0.42);
+  background: rgba(20, 120, 98, 0.2);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.signup-hero-copy h3 {
+  margin: 14px 0 8px;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.signup-meta {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.signup-scope {
+  margin: 0 0 12px;
+  color: #b9cbe2;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.signup-slogan {
+  margin: 0 0 20px;
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.signup-form-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(49, 216, 245, 0.55);
+  background: linear-gradient(
+    135deg,
+    rgba(49, 216, 245, 0.22),
+    rgba(60, 140, 255, 0.18)
+  );
+  color: #eaf8ff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.signup-form-btn:hover {
+  border-color: rgba(49, 216, 245, 0.85);
+  background: linear-gradient(
+    135deg,
+    rgba(49, 216, 245, 0.32),
+    rgba(60, 140, 255, 0.28)
+  );
+}
+
+.signup-hero-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.signup-hero-qr img {
+  width: 100%;
+  max-width: 210px;
+  border-radius: 16px;
+  border: 1px solid rgba(91, 176, 255, 0.24);
+  background: #fff;
+}
+
+.signup-qr-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.signup-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.signup-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(8, 38, 77, 0.68);
+}
+
+.signup-card header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.signup-card header svg {
+  color: var(--cyan);
+  flex: none;
+}
+
+.signup-card h4 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.signup-card ul,
+.signup-card ol {
+  margin: 0;
+  padding-left: 18px;
+  color: #b9cbe2;
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.signup-card li + li {
+  margin-top: 6px;
+}
+
+.signup-card b {
+  color: var(--ink);
+}
+
+.signup-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.signup-channels a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(77, 150, 238, 0.3);
+  background: rgba(8, 60, 130, 0.28);
+  color: #cfe8ff;
+  font-size: 12px;
+}
+
+.signup-channels a:hover {
+  border-color: rgba(49, 216, 245, 0.55);
+}
+
+.signup-auth-intro {
+  margin: 0 0 12px;
+  color: #b9cbe2;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.signup-mail {
+  display: inline-block;
+  color: var(--cyan);
+  font-size: 12.5px;
+  word-break: break-all;
+}
+
+.signup-mail:hover {
+  text-decoration: underline;
+}
+
+.signup-cc {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+.signup-source {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.signup-source a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #9fdcff;
+}
+
+.signup-source a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .signup-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .signup-hero-qr {
+    order: -1;
+  }
+
+  .signup-grid {
+    grid-template-columns: 1fr;
+  }
 }

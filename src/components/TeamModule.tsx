@@ -1,3 +1,4 @@
+import { NEW_TEAM_MATERIALS } from '@/data/newTeamMaterials';
 import { ArrowUpRight, BookOpen, UsersRound } from 'lucide-react';
 import autoTeamHero from '../assets/team-auto-cover.png';
 import goodsDecisionTeamHero from '../assets/team-goods-decision-cover.png';
@@ -9,9 +10,11 @@ type TeamSpec = {
   name: string;
   statusLabel: string;
   docUrl?: string;
+  formUrl?: string;
   coverImage?: string;
   coverAlt?: string;
-  coverFit?: 'contain';
+  // 超宽横幅（宽高比约 6:1 及以上）：完整含入图片，同图模糊放大做底衬，杜绝文字裁切。
+  wideCover?: boolean;
   docSummary?: {
     subtitle: string;
     bullets: string[];
@@ -40,7 +43,6 @@ const TEAMS: TeamSpec[] = [
     docUrl: 'https://bytedance.larkoffice.com/wiki/Lf02weC5fiUeQ9kPZabc7wl9nDb',
     coverImage: goodsDecisionTeamHero,
     coverAlt: '2026巨量星图「年度好物决策团」四大特色子团主题封面',
-    coverFit: 'contain',
     docSummary: {
       subtitle: '已发布资料：项目总览',
       bullets: [
@@ -100,7 +102,6 @@ const TEAMS: TeamSpec[] = [
     },
   },
   { name: '2026巨量星图「优质参数研究院」', statusLabel: '敬请期待' },
-  { name: '2026巨量星图达人团【真实家庭实验】', statusLabel: '敬请期待' },
   { name: '2026巨量星图「种收有道·短直达人团」', statusLabel: '敬请期待' },
   { name: '2026巨量星图「旅行科普」达人团', statusLabel: '敬请期待' },
   { name: '目2026巨量星图服饰行业「创意营销」达人团', statusLabel: '敬请期待' },
@@ -115,6 +116,15 @@ const TEAMS: TeamSpec[] = [
   },
 ];
 
+const normalizeTeamName = (name: string) => name.replace(/\s/g, '');
+const publishedNames = new Set(
+  NEW_TEAM_MATERIALS.map(team => normalizeTeamName(team.name)),
+);
+const DISPLAY_TEAMS: TeamSpec[] = [
+  ...NEW_TEAM_MATERIALS,
+  ...TEAMS.filter(team => !publishedNames.has(normalizeTeamName(team.name))),
+];
+
 export function TeamModule() {
   return (
     <section id="module-content" className="content-section enter team-module">
@@ -123,15 +133,20 @@ export function TeamModule() {
           <span className="eyebrow">MODULE · 04</span>
           <h2>达人团供给</h2>
           <p>
-            共 13 个达人团，已上线资料的达人团标注
+            共 14 个达人团，已上线资料的达人团标注
             NEW，并提供文档入口；其余保持「敬请期待」状态。
           </p>
         </div>
       </div>
 
       <div className="team-grid">
-        {TEAMS.map(team => (
-          <article key={team.name} className="team-card">
+        {DISPLAY_TEAMS.map(team => (
+          <article
+            key={team.name}
+            className={
+              team.wideCover ? 'team-card team-card-wide-pair' : 'team-card'
+            }
+          >
             <header className="team-card-head">
               <div className="team-card-title">
                 <UsersRound size={18} />
@@ -150,17 +165,29 @@ export function TeamModule() {
 
             <figure
               className={
-                team.coverImage ? 'team-cover' : 'team-cover team-cover-empty'
+                team.coverImage
+                  ? team.wideCover
+                    ? 'team-cover team-cover-wide'
+                    : 'team-cover'
+                  : 'team-cover team-cover-empty'
               }
             >
               {team.coverImage ? (
-                <img
-                  src={team.coverImage}
-                  alt={team.coverAlt ?? team.name}
-                  style={
-                    team.coverFit ? { objectFit: team.coverFit } : undefined
-                  }
-                />
+                <>
+                  {team.wideCover ? (
+                    <img
+                      className="team-cover-fill"
+                      src={team.coverImage}
+                      alt=""
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  <img
+                    className={team.wideCover ? 'team-cover-main' : undefined}
+                    src={team.coverImage}
+                    alt={team.coverAlt ?? team.name}
+                  />
+                </>
               ) : (
                 <div className="team-cover-placeholder">资料整理中</div>
               )}
@@ -182,15 +209,29 @@ export function TeamModule() {
               <p className="team-desc">待上线……</p>
             )}
 
-            {team.docUrl ? (
-              <a
-                className="team-link"
-                href={team.docUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                查看文档 <ArrowUpRight size={14} />
-              </a>
+            {team.docUrl || team.formUrl ? (
+              <div className="team-link-row">
+                {team.docUrl ? (
+                  <a
+                    className="team-link"
+                    href={team.docUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    查看文档 <ArrowUpRight size={14} />
+                  </a>
+                ) : null}
+                {team.formUrl ? (
+                  <a
+                    className="team-link team-link-form"
+                    href={team.formUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    提报报名 <ArrowUpRight size={14} />
+                  </a>
+                ) : null}
+              </div>
             ) : null}
           </article>
         ))}

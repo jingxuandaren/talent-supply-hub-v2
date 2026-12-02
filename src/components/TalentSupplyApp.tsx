@@ -9,12 +9,14 @@ import { clearPublicSheetCache, fetchPublicSheet } from '@/lib/publicSheet';
 import { shuffleNodeRows } from '@/lib/shuffleNodeRows';
 import { downloadRowsTable } from '@/lib/tableCsv';
 import { getTalentField } from '@/lib/talentFieldAliases';
+import { initTalentUsageTracking, trackUsageEvent } from '@/lib/usageTracking';
 import {
   ArrowUpRight,
   BookOpen,
   Bot,
   CalendarDays,
   ChevronRight,
+  ClipboardList,
   Download,
   ExternalLink,
   Globe2,
@@ -32,6 +34,7 @@ import { FeaturedTalentIntro } from './FeaturedTalentIntro';
 import { IpCampaignModule } from './IpCampaignModule';
 import { LazyAgencyModules, preloadAgencyModules } from './LazyAgencyModules';
 import { SharedAvatarVisual } from './P0Avatar';
+import { SignupModule } from './SignupModule';
 import { TeamModule } from './TeamModule';
 
 import { ModuleBanner, type ModuleKey } from './ModuleBanner';
@@ -87,6 +90,12 @@ const MODULES = [
     label: '代理商使用模块',
     desc: '重点达人 · 报价与全维度',
     icon: Bot,
+  },
+  {
+    key: 'signup' as const,
+    label: '精选达人案例报名',
+    desc: '优秀案例 · 提报入口',
+    icon: ClipboardList,
   },
 ];
 
@@ -407,7 +416,19 @@ function LiveTalentModule({
       setDownloadNotice(
         `${current.label}：已生成 ${exportRows.length.toLocaleString()} 条下载数据${snapshotDate ? `（完整源表快照 ${snapshotDate}）` : ''}。`,
       );
+      trackUsageEvent({
+        action: 'download_success',
+        module: isNode ? 'node' : 'industry',
+        target: current.id,
+        status: 'success',
+      });
     } catch (error) {
+      trackUsageEvent({
+        action: 'download_fail',
+        module: isNode ? 'node' : 'industry',
+        target: current.id,
+        status: 'fail',
+      });
       console.error(error);
       window.alert('表格生成失败，请稍后重试。');
     } finally {
@@ -603,6 +624,7 @@ function App() {
 
   useEffect(() => {
     preloadAgencyModules();
+    initTalentUsageTracking();
   }, []);
 
   return (
@@ -665,9 +687,12 @@ function App() {
         </div>
         {module === 'featured' && <FeaturedTalentIntro />}
         {module === 'booklet' && <BookletModule />}
-        {module !== 'node' && module !== 'featured' && module !== 'booklet' && (
-          <ModuleBanner module={module} onNavigate={setModule} />
-        )}
+        {module !== 'node' &&
+          module !== 'featured' &&
+          module !== 'booklet' &&
+          module !== 'signup' && (
+            <ModuleBanner module={module} onNavigate={setModule} />
+          )}
         {module === 'industry' && (
           <LiveTalentModule
             onNavigate={setModule}
@@ -696,6 +721,7 @@ function App() {
         )}
         {module === 'team' && <TeamModule />}
         {module === 'ai' && <LazyAgencyModules />}
+        {module === 'signup' && <SignupModule />}
         <footer>
           <span>精选达人供给库 v1.0 · Powered by 飞书数据</span>
           <span>© 2026 Talent Supply</span>
