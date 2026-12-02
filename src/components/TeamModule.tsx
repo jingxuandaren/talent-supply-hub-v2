@@ -110,10 +110,6 @@ const TEAMS: TeamSpec[] = [
     statusLabel: '敬请期待',
   },
   { name: '2026巨量星图美妆行业「优质成分研究院」', statusLabel: '敬请期待' },
-  {
-    name: '2026巨量星图母婴行业「教育行业达人团」达人团',
-    statusLabel: '敬请期待',
-  },
 ];
 
 const normalizeTeamName = (name: string) => name.replace(/\s/g, '');

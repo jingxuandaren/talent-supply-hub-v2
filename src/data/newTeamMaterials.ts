@@ -1,14 +1,51 @@
 import babyCover from '../assets/team-baby-cover.png';
+import educationCover from '../assets/team-education-cover.jpg';
 import familyCover from '../assets/team-family-cover.png';
 import ingredientsCover from '../assets/team-ingredients-cover.jpg';
 import shortLiveCover from '../assets/team-short-live-cover.png';
+import travelCover from '../assets/team-travel-cover.jpg';
 import wardrobeCover from '../assets/team-wardrobe-cover.png';
 
 // 概要来自对应飞书文档项目总览，封面通过文档 cover 资源下载。
-// wideCover 标记宽高比过大的横幅封面：渲染时改用完整含入 + 同图模糊底衬，避免文字被裁切。
-// 排序说明：两张 wideCover 卡（衣橱有答案、优质成分研究院）相邻放置在偶数位，
-// 桌面双列栅格下自然落在同一行，且封面容器等高，保证横幅视觉统一。
+// wideCover 标记宽高比过大或带文字的横幅封面：渲染时按原图比例自适应高度、完整含入，避免文字被裁切。
+// 排序说明：wideCover 卡两两相邻放置，桌面双列栅格下自然落在同一行——
+// 第一行为旅行科普 × 乐活育才，其后衣橱有答案 × 优质成分研究院同样相邻同排。
 export const NEW_TEAM_MATERIALS = [
+  {
+    name: '2026巨量星图「旅行科普」达人团',
+    statusLabel: 'NEW',
+    docUrl: 'https://bytedance.larkoffice.com/wiki/Zk8awWtqeiOh2JkGRN3cU1NZnyZ',
+    coverImage: travelCover,
+    coverAlt: '旅行科普达人团真实文档封面：雪山、地图与指南针的旅行探索主视觉',
+    wideCover: true,
+    docSummary: {
+      subtitle: '已发布资料：项目总览',
+      bullets: [
+        '核心定位：围绕「看懂目的地、做对出行决策」，聚合兼具实地探索与知识讲解能力的达人，形成知识讲解、场景体验到出行攻略的完整链路',
+        '四大方向：目的地深度解读、出行决策与攻略、装备产品极限场景实测、特色人群出行科普，覆盖文旅、交通出行、户外装备、汽车、影像数码与食品饮料',
+        '合作方式：支持巨量星图指派任务及短直任务下单，配套报名制 100 / 300 / 600 万三档锁单与普惠制流量激励',
+      ],
+    },
+  },
+  {
+    name: '2026巨量星图教育行业「乐活育才达人团」',
+    statusLabel: 'NEW',
+    docUrl: 'https://bytedance.larkoffice.com/wiki/XHEFwmVz6iecN3k6pdvceRWHn3g',
+    formUrl:
+      'https://bytedance.larkoffice.com/share/base/form/shrcnJxAs3ryRB7rINcaLwxwc8o',
+    coverImage: educationCover,
+    coverAlt:
+      '乐活育才达人团真实文档封面：家庭教育、成人教育、升学规划三大决策场景',
+    wideCover: true,
+    docSummary: {
+      subtitle: '已发布资料：项目总览',
+      bullets: [
+        '核心定位：聚合具备真实育儿经验、学习实证与教育硬件测评能力的达人，覆盖家庭教育、成人教育、升学规划三大决策场景',
+        '人群供给：多娃家庭、随心富养妈妈、精英教育家长、反卷育儿家庭、求学考证选手、升学考试专家、硬核测评团 7 类人群包，适配电子教育、图书、成教等教育赛道',
+        '营销与合作：Y26-Q4 承接寒假备考与新年学习规划，支持报名制三档锁单与普惠制激励，可单团合作或跨团组合',
+      ],
+    },
+  },
   {
     name: '2026巨量星图达人团「真实家庭实验」',
     statusLabel: 'NEW',
