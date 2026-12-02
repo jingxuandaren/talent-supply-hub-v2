@@ -100,7 +100,7 @@ export function ModuleBanner({
         <img
           className="module-banner-image"
           src={industryBannerImage}
-          alt="行业精选达人：覆盖 12 大重点行业，73,138 位精选达人，12 个行业供给占比"
+          alt="行业精选达人：覆盖 12 大重点行业，12 个行业供给占比"
         />
       </section>
     );
