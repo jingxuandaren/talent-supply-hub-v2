@@ -24,11 +24,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release
           curl -fL --retry 3 \
-            -o /tmp/release/source-overlay-20261203-v1.zip \
-            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261203.1/source-overlay-20261203-v1.zip
-          echo "0bbafd84f14bd7fc45c139179246c93fa45fe430da567173183653b009b76f8d  /tmp/release/source-overlay-20261203-v1.zip" | sha256sum --check
+            -o /tmp/release/source-overlay-20261203-v2.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261203.2/source-overlay-20261203-v2.zip
+          echo "8ebd4a9b28bba093026b4c2c73c33863f9e8544bee8cd0346ce5be57ed6e5352  /tmp/release/source-overlay-20261203-v2.zip" | sha256sum --check
           mkdir -p /tmp/release/source
-          unzip -q /tmp/release/source-overlay-20261203-v1.zip -d /tmp/release/source
+          unzip -q -o /tmp/release/source-overlay-20261203-v2.zip -d /tmp/release/source
 
       - name: Synchronize main branch
         run: |
@@ -41,7 +41,7 @@ jobs:
             echo "No changes to sync on main"
             exit 0
           fi
-          git commit -m "达人团宽封面同排等高，同步最新源码"
+          git commit -m "旅行科普封面扩展填满等高封面框，同步最新源码"
           git push origin HEAD:main
 
   sync-pages:
@@ -58,11 +58,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release
           curl -fL --retry 3 \
-            -o /tmp/release/pages-overlay-20261203-v1.zip \
-            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261203.1/pages-overlay-20261203-v1.zip
-          echo "002878e174fdb70ebe1ff59e04df9ff7aaea0e843e5c5848e07048bd78905d6f  /tmp/release/pages-overlay-20261203-v1.zip" | sha256sum --check
+            -o /tmp/release/pages-overlay-20261203-v2.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261203.2/pages-overlay-20261203-v2.zip
+          echo "fd87c0cd7c611119b0dded79096123424ad8f7a252f32cc6871e6d5710a6da5b  /tmp/release/pages-overlay-20261203-v2.zip" | sha256sum --check
           mkdir -p /tmp/release/pages
-          unzip -q /tmp/release/pages-overlay-20261203-v1.zip -d /tmp/release/pages
+          unzip -q -o /tmp/release/pages-overlay-20261203-v2.zip -d /tmp/release/pages
 
       - name: Publish GitHub Pages branch
         run: |
@@ -79,6 +79,11 @@ jobs:
           fi
           rsync -a /tmp/release/pages/ "$tmpdir/site/"
           git -C "$tmpdir/site" rm -q --ignore-unmatch \
+            static/css/main.1a6f5c04dc.css \
+            static/image/team-travel-cover.d79fae90ca.jpg \
+            static/js/async/page.0ed6c6f943.js \
+            static/js/async/page.0ed6c6f943.js.LICENSE.txt \
+            static/js/async/page.0ed6c6f943.js.map \
             static/css/main.1deb6fcb5d.css \
             static/js/async/page.88b5240c91.js \
             static/js/async/page.88b5240c91.js.LICENSE.txt \
