@@ -1,6 +1,11 @@
 import { ArrowUpRight, BookOpen, FileText, Megaphone } from 'lucide-react';
 import { BOOKLETS } from './AgencyBookletRail';
 
+// 按发布时间倒序：最新发布的特刊排在最前
+const SORTED_BOOKLETS = [...BOOKLETS].sort((a, b) =>
+  b.sortDate.localeCompare(a.sortDate),
+);
+
 export function BookletModule() {
   return (
     <div id="module-content" className="enter booklet-module">
@@ -8,11 +13,14 @@ export function BookletModule() {
         <div className="section-heading">
           <div>
             <h2>精选达人推荐刊例</h2>
-            <p>双旦、双 11、中秋国庆三期巨量星图精选达人特刊。</p>
+            <p>
+              新年春节、双旦、双
+              11、中秋国庆四期巨量星图精选达人特刊，按发布时间倒序排列。
+            </p>
           </div>
         </div>
         <div className="booklet-page-grid">
-          {BOOKLETS.map(booklet => (
+          {SORTED_BOOKLETS.map(booklet => (
             <article className="booklet-page-card" key={booklet.id}>
               <a
                 className="booklet-cover"

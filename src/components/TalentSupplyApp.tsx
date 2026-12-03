@@ -651,7 +651,7 @@ function App() {
             <BookOpen size={18} />
             <span>
               <b>精选达人推荐刊例</b>
-              <small>双旦 / 双11 / 中秋国庆 · 三份特刊</small>
+              <small>新年春节 / 双旦 / 双11 / 中秋国庆 · 四期特刊</small>
             </span>
             <ChevronRight size={15} />
           </button>
