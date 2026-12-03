@@ -2372,6 +2372,115 @@ footer {
   padding-bottom: 24px;
 }
 
+.usage-monitor {
+  min-height: auto;
+  padding: 0;
+}
+.monitor-hero,
+.monitor-panel,
+.monitor-controls,
+.metric-grid > div {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(7, 29, 63, 0.82);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+.monitor-hero {
+  padding: 30px;
+  margin-bottom: 18px;
+}
+.monitor-hero h1 {
+  margin: 8px 0;
+  font-size: clamp(28px, 4vw, 48px);
+}
+.monitor-hero p,
+.monitor-panel li,
+.trend-list p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+.monitor-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.monitor-controls label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.monitor-controls select,
+.monitor-controls input,
+.monitor-controls button {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 12px;
+  color: var(--ink);
+  background: rgba(4, 19, 45, 0.9);
+}
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.metric-grid > div {
+  padding: 18px;
+  display: grid;
+  gap: 8px;
+}
+.metric-grid svg {
+  color: var(--cyan);
+}
+.metric-grid span {
+  color: var(--muted);
+}
+.metric-grid strong {
+  font-size: 30px;
+}
+.monitor-panel {
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.monitor-panel h2 {
+  margin-top: 0;
+}
+.trend-row,
+.monitor-panel p {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, auto);
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid rgba(78, 153, 238, 0.12);
+}
+.monitor-panel p {
+  grid-template-columns: 1fr auto;
+}
+.trend-row b,
+.monitor-panel p b {
+  color: var(--cyan);
+}
+.monitor-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 900px) {
+  .usage-monitor {
+    padding: 18px;
+  }
+  .metric-grid,
+  .monitor-split {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ===== 超宽横幅封面：同图模糊底衬 + 完整含入，保证文字不被裁切 ===== */
 .team-cover-wide {
   position: relative;
@@ -2423,6 +2532,20 @@ footer {
   width: 100%;
   height: auto;
   padding: 0;
+}
+
+/* ===== 宽封面等高：用于同一行的宽卡封面高度统一（例如旅行科普 × 乐活育才）===== */
+.team-card-wide-pair-fixed .team-cover {
+  aspect-ratio: var(--team-wide-cover-aspect);
+}
+
+.team-card-wide-pair-fixed .team-cover-main {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
 @media (min-width: 960px) {

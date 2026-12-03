@@ -15,6 +15,9 @@ type TeamSpec = {
   coverAlt?: string;
   // 超宽横幅（宽高比约 6:1 及以上）：完整含入图片，同图模糊放大做底衬，杜绝文字裁切。
   wideCover?: boolean;
+  // 宽封面等高：为同一行的宽卡指定统一的封面容器宽高比（aspect-ratio），避免超超宽封面显得过矮。
+  // 例：旅行科普 × 乐活育才在同一行时，用相同 aspect-ratio 保持封面等高。
+  wideCoverAspectRatio?: number;
   docSummary?: {
     subtitle: string;
     bullets: string[];
@@ -136,101 +139,119 @@ export function TeamModule() {
       </div>
 
       <div className="team-grid">
-        {DISPLAY_TEAMS.map(team => (
-          <article
-            key={team.name}
-            className={
-              team.wideCover ? 'team-card team-card-wide-pair' : 'team-card'
-            }
-          >
-            <header className="team-card-head">
-              <div className="team-card-title">
-                <UsersRound size={18} />
-                <strong>{team.name}</strong>
-              </div>
-              <span
-                className={
-                  team.statusLabel === 'NEW'
-                    ? 'team-status team-status-new'
-                    : 'team-status'
-                }
-              >
-                {team.statusLabel}
-              </span>
-            </header>
+        {DISPLAY_TEAMS.map(team => {
+          const fixedWideCover =
+            team.wideCover && typeof team.wideCoverAspectRatio === 'number';
 
-            <figure
+          return (
+            <article
+              key={team.name}
               className={
-                team.coverImage
-                  ? team.wideCover
-                    ? 'team-cover team-cover-wide'
-                    : 'team-cover'
-                  : 'team-cover team-cover-empty'
+                team.wideCover
+                  ? fixedWideCover
+                    ? 'team-card team-card-wide-pair team-card-wide-pair-fixed'
+                    : 'team-card team-card-wide-pair'
+                  : 'team-card'
               }
             >
-              {team.coverImage ? (
-                <>
-                  {team.wideCover ? (
-                    <img
-                      className="team-cover-fill"
-                      src={team.coverImage}
-                      alt=""
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                  <img
-                    className={team.wideCover ? 'team-cover-main' : undefined}
-                    src={team.coverImage}
-                    alt={team.coverAlt ?? team.name}
-                  />
-                </>
-              ) : (
-                <div className="team-cover-placeholder">资料整理中</div>
-              )}
-            </figure>
-
-            {team.docSummary ? (
-              <div className="team-doc">
-                <div className="team-doc-title">
-                  <BookOpen size={14} />
-                  <span>{team.docSummary.subtitle}</span>
+              <header className="team-card-head">
+                <div className="team-card-title">
+                  <UsersRound size={18} />
+                  <strong>{team.name}</strong>
                 </div>
-                <ul>
-                  {team.docSummary.bullets.map(item => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <p className="team-desc">待上线……</p>
-            )}
+                <span
+                  className={
+                    team.statusLabel === 'NEW'
+                      ? 'team-status team-status-new'
+                      : 'team-status'
+                  }
+                >
+                  {team.statusLabel}
+                </span>
+              </header>
 
-            {team.docUrl || team.formUrl ? (
-              <div className="team-link-row">
-                {team.docUrl ? (
-                  <a
-                    className="team-link"
-                    href={team.docUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    查看文档 <ArrowUpRight size={14} />
-                  </a>
-                ) : null}
-                {team.formUrl ? (
-                  <a
-                    className="team-link team-link-form"
-                    href={team.formUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    提报报名 <ArrowUpRight size={14} />
-                  </a>
-                ) : null}
-              </div>
-            ) : null}
-          </article>
-        ))}
+              <figure
+                className={
+                  team.coverImage
+                    ? team.wideCover
+                      ? 'team-cover team-cover-wide'
+                      : 'team-cover'
+                    : 'team-cover team-cover-empty'
+                }
+                style={
+                  fixedWideCover
+                    ? ({
+                        ['--team-wide-cover-aspect' as any]: String(
+                          team.wideCoverAspectRatio,
+                        ),
+                      } as any)
+                    : undefined
+                }
+              >
+                {team.coverImage ? (
+                  <>
+                    {team.wideCover ? (
+                      <img
+                        className="team-cover-fill"
+                        src={team.coverImage}
+                        alt=""
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                    <img
+                      className={team.wideCover ? 'team-cover-main' : undefined}
+                      src={team.coverImage}
+                      alt={team.coverAlt ?? team.name}
+                    />
+                  </>
+                ) : (
+                  <div className="team-cover-placeholder">资料整理中</div>
+                )}
+              </figure>
+
+              {team.docSummary ? (
+                <div className="team-doc">
+                  <div className="team-doc-title">
+                    <BookOpen size={14} />
+                    <span>{team.docSummary.subtitle}</span>
+                  </div>
+                  <ul>
+                    {team.docSummary.bullets.map(item => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <p className="team-desc">待上线……</p>
+              )}
+
+              {team.docUrl || team.formUrl ? (
+                <div className="team-link-row">
+                  {team.docUrl ? (
+                    <a
+                      className="team-link"
+                      href={team.docUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      查看文档 <ArrowUpRight size={14} />
+                    </a>
+                  ) : null}
+                  {team.formUrl ? (
+                    <a
+                      className="team-link team-link-form"
+                      href={team.formUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      提报报名 <ArrowUpRight size={14} />
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

@@ -18,6 +18,7 @@ export const NEW_TEAM_MATERIALS = [
     coverImage: travelCover,
     coverAlt: '旅行科普达人团真实文档封面：雪山、地图与指南针的旅行探索主视觉',
     wideCover: true,
+    wideCoverAspectRatio: 16 / 3,
     docSummary: {
       subtitle: '已发布资料：项目总览',
       bullets: [
@@ -37,6 +38,7 @@ export const NEW_TEAM_MATERIALS = [
     coverAlt:
       '乐活育才达人团真实文档封面：家庭教育、成人教育、升学规划三大决策场景',
     wideCover: true,
+    wideCoverAspectRatio: 16 / 3,
     docSummary: {
       subtitle: '已发布资料：项目总览',
       bullets: [
