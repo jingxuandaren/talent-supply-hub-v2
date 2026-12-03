@@ -24,11 +24,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release
           curl -fL --retry 3 \
-            -o /tmp/release/source-overlay-20261203-v2.zip \
-            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261203.2/source-overlay-20261203-v2.zip
-          echo "8ebd4a9b28bba093026b4c2c73c33863f9e8544bee8cd0346ce5be57ed6e5352  /tmp/release/source-overlay-20261203-v2.zip" | sha256sum --check
+            -o /tmp/release/source-overlay-20261203-v3.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261203.3/source-overlay-20261203-v3.zip
+          echo "ab85c21af45926cc8fd2b2f3cade4ee068dec41dd7d41aafe87e2f90204ff40a  /tmp/release/source-overlay-20261203-v3.zip" | sha256sum --check
           mkdir -p /tmp/release/source
-          unzip -q -o /tmp/release/source-overlay-20261203-v2.zip -d /tmp/release/source
+          unzip -q -o /tmp/release/source-overlay-20261203-v3.zip -d /tmp/release/source
 
       - name: Synchronize main branch
         run: |
@@ -41,7 +41,7 @@ jobs:
             echo "No changes to sync on main"
             exit 0
           fi
-          git commit -m "旅行科普封面扩展填满等高封面框，同步最新源码"
+          git commit -m "推荐刊例新增新年春节特刊并改为一排两期，同步最新源码"
           git push origin HEAD:main
 
   sync-pages:
@@ -58,11 +58,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release
           curl -fL --retry 3 \
-            -o /tmp/release/pages-overlay-20261203-v2.zip \
-            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261203.2/pages-overlay-20261203-v2.zip
-          echo "fd87c0cd7c611119b0dded79096123424ad8f7a252f32cc6871e6d5710a6da5b  /tmp/release/pages-overlay-20261203-v2.zip" | sha256sum --check
+            -o /tmp/release/pages-overlay-20261203-v3.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261203.3/pages-overlay-20261203-v3.zip
+          echo "a5185b0b136ca42e720fe9d2655374682419dc0b57fa810b8eb142d25352743a  /tmp/release/pages-overlay-20261203-v3.zip" | sha256sum --check
           mkdir -p /tmp/release/pages
-          unzip -q -o /tmp/release/pages-overlay-20261203-v2.zip -d /tmp/release/pages
+          unzip -q -o /tmp/release/pages-overlay-20261203-v3.zip -d /tmp/release/pages
 
       - name: Publish GitHub Pages branch
         run: |
@@ -79,15 +79,14 @@ jobs:
           fi
           rsync -a /tmp/release/pages/ "$tmpdir/site/"
           git -C "$tmpdir/site" rm -q --ignore-unmatch \
+            static/css/main.6de6ffc23c.css \
+            static/js/async/page.707ffb70f2.js \
+            static/js/async/page.707ffb70f2.js.LICENSE.txt \
+            static/js/async/page.707ffb70f2.js.map \
             static/css/main.1a6f5c04dc.css \
-            static/image/team-travel-cover.d79fae90ca.jpg \
             static/js/async/page.0ed6c6f943.js \
             static/js/async/page.0ed6c6f943.js.LICENSE.txt \
-            static/js/async/page.0ed6c6f943.js.map \
-            static/css/main.1deb6fcb5d.css \
-            static/js/async/page.88b5240c91.js \
-            static/js/async/page.88b5240c91.js.LICENSE.txt \
-            static/js/async/page.88b5240c91.js.map
+            static/js/async/page.0ed6c6f943.js.map
           touch "$tmpdir/site/.nojekyll"
           cd "$tmpdir/site"
           git config user.name "github-actions[bot]"
