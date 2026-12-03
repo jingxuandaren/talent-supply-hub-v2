@@ -15,8 +15,8 @@ type TeamSpec = {
   coverAlt?: string;
   // 超宽横幅（宽高比约 6:1 及以上）：完整含入图片，同图模糊放大做底衬，杜绝文字裁切。
   wideCover?: boolean;
-  // 宽封面等高：为同一行的宽卡指定统一的封面容器宽高比（aspect-ratio），避免超超宽封面显得过矮。
-  // 例：旅行科普 × 乐活育才在同一行时，用相同 aspect-ratio 保持封面等高。
+  // 宽封面等高填满：为同一行的宽卡指定统一的封面容器宽高比（aspect-ratio），
+  // 配对封面图本身处理为相同比例后 cover 填满，等高且无留白（例：旅行科普 × 乐活育才）。
   wideCoverAspectRatio?: number;
   docSummary?: {
     subtitle: string;

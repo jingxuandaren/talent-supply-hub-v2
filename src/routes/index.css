@@ -2534,7 +2534,9 @@ footer {
   padding: 0;
 }
 
-/* ===== 宽封面等高：用于同一行的宽卡封面高度统一（例如旅行科普 × 乐活育才）===== */
+/* ===== 宽封面等高：用于同一行的宽卡封面高度统一（例如旅行科普 × 乐活育才）=====
+   配对两张封面均处理为与容器一致的 16:3 比例，直接 cover 填满，
+   无留白、无裁切；非配对的 wide-pair 卡仍按原图比例自适应。 */
 .team-card-wide-pair-fixed .team-cover {
   aspect-ratio: var(--team-wide-cover-aspect);
 }
@@ -2544,7 +2546,7 @@ footer {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 
