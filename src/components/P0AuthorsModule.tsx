@@ -1,3 +1,4 @@
+import { getCommerceStatus } from '@/data/agencyCommerceStatus.generated';
 import { agencyPagination } from '@/lib/agencyPagination';
 import { retryDynamicImport } from '@/lib/retryDynamicImport';
 import { downloadRowsTable } from '@/lib/tableCsv';
@@ -154,6 +155,8 @@ const TABLE_HEADERS = [
   '抖音主页',
   '星图主页',
   '行业',
+  '近30天是否带货',
+  '近1年是否带货',
   '粉丝量级',
   '内容标签',
   ...EXTRA_HEADERS,
@@ -167,6 +170,8 @@ const CSV_HEADERS = [
   '抖音主页',
   '星图主页',
   '行业',
+  '近30天是否带货',
+  '近1年是否带货',
   '粉丝量级',
   '内容标签',
   ...EXTRA_HEADERS,
@@ -249,6 +254,8 @@ export function P0AuthorsModule() {
           : '',
       xingtuProfile(text(row[ID])),
       rawCell(row[INDUSTRY]),
+      getCommerceStatus(text(row[ID]), '30d'),
+      getCommerceStatus(text(row[ID]), '1y'),
       rawCell(row[FANS]),
       rawCell(row[TAG]),
       ...EXTRA_COLUMNS.map(column => rawCell(row[column])),
@@ -424,6 +431,8 @@ export function P0AuthorsModule() {
                         </a>
                       </td>
                       <td className="p-3">{display(row[INDUSTRY])}</td>
+                      <td className="p-3">{getCommerceStatus(id, '30d')}</td>
+                      <td className="p-3">{getCommerceStatus(id, '1y')}</td>
                       <td className="p-3">{display(row[FANS])}</td>
                       <td className="p-3">{display(row[TAG])}</td>
                       {EXTRA_HEADERS.map((header, index) => {

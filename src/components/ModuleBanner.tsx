@@ -7,6 +7,7 @@ import {
   Star,
   UsersRound,
 } from 'lucide-react';
+import agencyBannerImage from '../assets/agency-banner-20261209.jpeg';
 import industryBannerImage from '../assets/industry-hero-banner-20261202.png';
 
 export type ModuleKey =
@@ -61,12 +62,12 @@ const introductions = {
     kicker: 'CREATOR TEAMS · 协同供给',
     title: '达人组团，放大品牌声量',
     description:
-      '按营销场景组合达人矩阵，当前共 14 个达人团，12 个已上线资料的达人团标注 NEW，其余保持「敬请期待」；已补充可查看的真实资料将提供文档入口。',
-    action: '查看 14 个达人团',
+      '按营销场景组合达人矩阵，当前共 17 个达人团，15 个已上线资料的达人团标注 NEW，其余保持「敬请期待」；已补充可查看的真实资料将提供文档入口。',
+    action: '查看 17 个达人团',
     secondary: '先浏览行业达人',
     target: 'industry',
     icon: UsersRound,
-    detail: '14 个达人团',
+    detail: '17 个达人团',
   },
   ai: {
     kicker: 'AGENCY · 代理商供给',
@@ -105,6 +106,20 @@ export function ModuleBanner({
       </section>
     );
   }
+  if (module === 'ai') {
+    return (
+      <section
+        className="hero module-banner banner-ai-image enter"
+        aria-label="代理商模块介绍"
+      >
+        <img
+          className="module-banner-image"
+          src={agencyBannerImage}
+          alt="代理商使用模块蓝色科技横幅"
+        />
+      </section>
+    );
+  }
   return (
     <section
       className={`hero module-banner banner-${module} enter`}
@@ -127,11 +142,9 @@ export function ModuleBanner({
               <ArrowDown size={17} />
               {info.action}
             </button>
-            {module !== 'ai' && (
-              <button className="ghost" onClick={() => onNavigate(info.target)}>
-                {info.secondary}
-              </button>
-            )}
+            <button className="ghost" onClick={() => onNavigate(info.target)}>
+              {info.secondary}
+            </button>
           </div>
         )}
       </div>

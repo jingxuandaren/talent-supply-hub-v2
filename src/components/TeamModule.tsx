@@ -11,6 +11,8 @@ type TeamSpec = {
   statusLabel: string;
   docUrl?: string;
   formUrl?: string;
+  // 报名入口自定义文案：用于标注内部权限等真实限制（默认「提报报名」）。
+  formLabel?: string;
   coverImage?: string;
   coverAlt?: string;
   // 超宽横幅（宽高比约 6:1 及以上）：完整含入图片，同图模糊放大做底衬，杜绝文字裁切。
@@ -132,7 +134,7 @@ export function TeamModule() {
           <span className="eyebrow">MODULE · 04</span>
           <h2>达人团供给</h2>
           <p>
-            共 14 个达人团，已上线资料的达人团标注
+            共 17 个达人团，已上线资料的达人团标注
             NEW，并提供文档入口；其余保持「敬请期待」状态。
           </p>
         </div>
@@ -244,7 +246,7 @@ export function TeamModule() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      提报报名 <ArrowUpRight size={14} />
+                      {team.formLabel ?? '提报报名'} <ArrowUpRight size={14} />
                     </a>
                   ) : null}
                 </div>

@@ -1,3 +1,4 @@
+import { getCommerceStatus } from '@/data/agencyCommerceStatus.generated';
 import enrichment from '@/data/agencyEnrichment.json';
 import profileUrls from '@/data/agencyProfileUrls.json';
 import snapshot from '@/data/agencySnapshot.json';
@@ -143,6 +144,8 @@ export function AgencyModule() {
       '抖音主页',
       '星图主页',
       '行业',
+      '近30天是否带货',
+      '近1年是否带货',
       '粉丝量级',
       '内容标签',
       ...extraHeaders,
@@ -157,6 +160,8 @@ export function AgencyModule() {
         douyinProfile(id) ?? '',
         xingtuProfile(id),
         r.industry,
+        getCommerceStatus(id, '30d'),
+        getCommerceStatus(id, '1y'),
         r.fans,
         r.tag,
         ...extraHeaders.map(header => sourceValue(id, header) ?? ''),
@@ -267,6 +272,8 @@ export function AgencyModule() {
                   '抖音主页',
                   '星图主页',
                   '行业',
+                  '近30天是否带货',
+                  '近1年是否带货',
                   '粉丝量级',
                   '内容标签',
                   ...extraHeaders,
@@ -320,6 +327,8 @@ export function AgencyModule() {
                     </a>
                   </td>
                   <td className="p-3">{display(r.industry)}</td>
+                  <td className="p-3">{getCommerceStatus(r.id, '30d')}</td>
+                  <td className="p-3">{getCommerceStatus(r.id, '1y')}</td>
                   <td className="p-3">{r.fans}</td>
                   <td className="p-3">{display(r.tag)}</td>
                   {extraHeaders.map(header => {

@@ -2,15 +2,97 @@ import babyCover from '../assets/team-baby-cover.png';
 import educationCover from '../assets/team-education-cover.jpg';
 import familyCover from '../assets/team-family-cover.png';
 import ingredientsCover from '../assets/team-ingredients-cover.jpg';
+import instoreCover from '../assets/team-instore-cover.png';
+import parameterCover from '../assets/team-parameter-cover.png';
 import shortLiveCover from '../assets/team-short-live-cover.png';
 import travelCover from '../assets/team-travel-cover.jpg';
 import wardrobeCover from '../assets/team-wardrobe-cover.png';
+import worldCover from '../assets/team-world-cover.png';
 
 // 概要来自对应飞书文档项目总览，封面通过文档 cover 资源下载。
 // wideCover 标记宽高比过大或带文字的横幅封面：渲染时按原图比例自适应高度、完整含入，避免文字被裁切。
 // 排序说明：wideCover 卡两两相邻放置，桌面双列栅格下自然落在同一行——
-// 第一行为旅行科普 × 乐活育才，其后衣橱有答案 × 优质成分研究院同样相邻同排。
+// 第一行为优质参数研究院 × 世界有点意思全球视野知识达人团，其后旅行科普 × 乐活育才同样相邻同排。
 export const NEW_TEAM_MATERIALS = [
+  {
+    name: '2026巨量星图「优质参数研究院」',
+    statusLabel: 'NEW',
+    docUrl: 'https://bytedance.larkoffice.com/wiki/KoiMwfY7ciKmdZkv7xUcM8OGn9b',
+    formUrl:
+      'https://bytedance.larkoffice.com/share/base/form/shrcnJxAs3ryRB7rINcaLwxwc8o',
+    coverImage: parameterCover,
+    coverAlt:
+      '优质参数研究院真实文档封面：数码与家电四类达人供给的超宽横幅主视觉',
+    wideCover: true,
+    docSummary: {
+      subtitle: '已发布资料：项目总览',
+      bullets: [
+        '核心定位：让专业技术看得懂，让产品价值看得见，围绕 3C 数码及家电真实营销任务整合数码专家、家电专家、科技创意与口碑众测四类达人',
+        '覆盖行业与场景：手机及 3C 数码、大家电、清洁电器、厨电、智能家居，适配新品上市、技术升级、产品力验证、理性选购、创意种草与长尾口碑',
+        '合作与报名：支持指派一口价、星选种草团及招募任务等合作形式，可通过「优质参数研究院」商机提报表直接报名',
+      ],
+    },
+  },
+  {
+    name: '2026巨量星图「世界有点意思」全球视野知识达人团',
+    statusLabel: 'NEW',
+    docUrl: 'https://bytedance.larkoffice.com/wiki/GpDJwPlAAiGHrSkMZNicZUlpnpg',
+    // 报名表为飞书电子表格（wiki 包装），文档明确内部权限、不对外公开，仅销售可申请权限后填写。
+    // 保留真实 wiki 入口并在按钮文案标注权限，不虚构公开表单。
+    formUrl:
+      'https://bytedance.larkoffice.com/wiki/EPEPwOZaGim8CNkM0G9cbLX4njc',
+    formLabel: '报名申请（内部权限 · 销售可申请）',
+    coverImage: worldCover,
+    coverAlt:
+      '世界有点意思全球视野知识达人团真实文档封面：地球与全球地标建筑的超宽横幅主视觉',
+    // 真实 docx cover 为 5:1 带文字超宽横幅：按原图比例完整含入（contain），不裁切文字。
+    wideCover: true,
+    docSummary: {
+      subtitle: '已发布资料：项目总览',
+      bullets: [
+        '核心定位：把宏观议题讲成日常语言，用「这件事跟我有什么关系」重新解读全球市场、产业出海与技术换代，让品牌理念及产品自然植入',
+        '合作形式：单条定制 / 深度栏目共创（4—8 集），达人单价预估 1W~15W，适配汽车、手机数码、家居、家电、食品饮料、美妆个护、金融等行业',
+        '激励亮点：主推达人团单条视频最高 30 万 VV 流量激励；报名表内部权限不对外，销售可申请权限后填写',
+      ],
+    },
+  },
+  {
+    name: '2026巨量星图「实测有据 · 泛进店精选达人团」',
+    statusLabel: 'NEW',
+    docUrl: 'https://bytedance.larkoffice.com/docx/QoPIdrk1Uo6Bilx3k9vcUQuhnBb',
+    formUrl:
+      'https://bytedance.larkoffice.com/wiki/WKAZw5n4niYPvJkVGo1cGTnUnTe',
+    formLabel: '客户报名（仅对直客）',
+    coverImage: instoreCover,
+    coverAlt:
+      '实测有据 · 泛进店精选达人团真实文档封面：真实体验测评团与深度测评团的横幅主视觉',
+    wideCover: true,
+    docSummary: {
+      subtitle: '已发布资料：活动方案',
+      bullets: [
+        '核心定位：把购买顾虑测清楚，给用户一个进店看的理由，以真实体验测评团与深度测评团围绕购买前的真实疑问解决带动泛进店',
+        '适配行业与时间：覆盖新锐美妆、服饰、母婴宠物、食品、日化洗护、家居、家电、手机数码，活动时间为 2026.12.8—2026.12.31',
+        '合作与报名：采用星图抖音短视频合作，不要求达人开播；报名入口由对接直客提交，审核开白后生效',
+      ],
+    },
+  },
+  {
+    name: '2026巨量星图达人团「真实家庭实验」',
+    statusLabel: 'NEW',
+    docUrl: 'https://bytedance.larkoffice.com/wiki/U5XYwjFL3iplAlkLh8qcvUREnlg',
+    formUrl:
+      'https://bytedance.larkoffice.com/share/base/form/shrcnJxAs3ryRB7rINcaLwxwc8o',
+    coverImage: familyCover,
+    coverAlt: '真实家庭实验达人团真实文档封面：三类达人团，实现种草闭环',
+    docSummary: {
+      subtitle: '已发布资料：项目总览',
+      bullets: [
+        '营销周期：Y26-Q4；适配家电、家居、日化，方向为口碑种草、节庆种草、选购转化',
+        '三类达人团：家庭好物种草团、家庭共用验收团、家庭回购清单团，覆盖家场景种草、多人共用验证与用后回购推荐',
+        '合作方式：星图直充合作，支持招募 / 指派任务、星选种草通及短直任务，可单团合作或按营销目标组合',
+      ],
+    },
+  },
   {
     name: '2026巨量星图「旅行科普」达人团',
     statusLabel: 'NEW',
@@ -45,23 +127,6 @@ export const NEW_TEAM_MATERIALS = [
         '核心定位：聚合具备真实育儿经验、学习实证与教育硬件测评能力的达人，覆盖家庭教育、成人教育、升学规划三大决策场景',
         '人群供给：多娃家庭、随心富养妈妈、精英教育家长、反卷育儿家庭、求学考证选手、升学考试专家、硬核测评团 7 类人群包，适配电子教育、图书、成教等教育赛道',
         '营销与合作：Y26-Q4 承接寒假备考与新年学习规划，支持报名制三档锁单与普惠制激励，可单团合作或跨团组合',
-      ],
-    },
-  },
-  {
-    name: '2026巨量星图达人团「真实家庭实验」',
-    statusLabel: 'NEW',
-    docUrl: 'https://bytedance.larkoffice.com/wiki/U5XYwjFL3iplAlkLh8qcvUREnlg',
-    formUrl:
-      'https://bytedance.larkoffice.com/share/base/form/shrcnJxAs3ryRB7rINcaLwxwc8o',
-    coverImage: familyCover,
-    coverAlt: '真实家庭实验达人团真实文档封面：三类达人团，实现种草闭环',
-    docSummary: {
-      subtitle: '已发布资料：项目总览',
-      bullets: [
-        '营销周期：Y26-Q4；适配家电、家居、日化，方向为口碑种草、节庆种草、选购转化',
-        '三类达人团：家庭好物种草团、家庭共用验收团、家庭回购清单团，覆盖家场景种草、多人共用验证与用后回购推荐',
-        '合作方式：星图直充合作，支持招募 / 指派任务、星选种草通及短直任务，可单团合作或按营销目标组合',
       ],
     },
   },

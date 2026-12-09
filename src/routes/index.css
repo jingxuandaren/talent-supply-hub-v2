@@ -1679,6 +1679,18 @@ footer {
   border-radius: 24px;
   background: rgba(25, 114, 181, 0.12);
 }
+.module-decoration-image {
+  flex: 0 0 min(45%, 520px);
+  padding: 0;
+  overflow: hidden;
+  border-style: solid;
+  background: rgba(15, 23, 42, 0.42);
+}
+.module-decoration-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .module-decoration span {
   font-size: 12px;
   letter-spacing: .1em;
@@ -1742,6 +1754,9 @@ footer {
   color: #a4afff;
   border-style: dashed;
 }
+.banner-ai .module-decoration-image {
+  border-style: solid;
+}
 .node-module > .section-heading {
   margin-top: 0;
 }
@@ -1764,8 +1779,9 @@ footer {
   }
 }
 
-/* 行业模块横幅：整体使用设计图，去掉原渐变容器的内边距与最小高度，图片按原比例自适应。 */
-.module-banner.banner-industry-image {
+/* 行业 / 代理商模块横幅：整体使用设计图，去掉原渐变容器的内边距与最小高度，图片按原比例自适应。 */
+.module-banner.banner-industry-image,
+.module-banner.banner-ai-image {
   display: block;
   min-height: 0;
   padding: 0;
@@ -1774,13 +1790,19 @@ footer {
   background: transparent;
   border-color: rgba(54, 157, 238, 0.18);
 }
-.module-banner.banner-industry-image::after {
+.module-banner.banner-industry-image::after,
+.module-banner.banner-ai-image::after {
   content: none;
 }
 .module-banner-image {
   display: block;
   width: 100%;
   height: auto;
+}
+.module-banner.banner-ai-image .module-banner-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* 最新需求：日化 / 游戏外框共用网格行高，不再将游戏独立锁定为 384px。 */
