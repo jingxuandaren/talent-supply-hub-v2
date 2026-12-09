@@ -24,11 +24,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release
           curl -fL --retry 3 \
-            -o /tmp/release/source-overlay-20261203-v3.zip \
-            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261203.3/source-overlay-20261203-v3.zip
-          echo "ab85c21af45926cc8fd2b2f3cade4ee068dec41dd7d41aafe87e2f90204ff40a  /tmp/release/source-overlay-20261203-v3.zip" | sha256sum --check
+            -o /tmp/release/source-overlay-20261209-v1.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261209.1/source-overlay-20261209-v1.zip
+          echo "8518f11acf77e0d496f9177519b7cdd67a4a7bbea96dada111c64274c4bea93c  /tmp/release/source-overlay-20261209-v1.zip" | sha256sum --check
           mkdir -p /tmp/release/source
-          unzip -q -o /tmp/release/source-overlay-20261203-v3.zip -d /tmp/release/source
+          unzip -q -o /tmp/release/source-overlay-20261209-v1.zip -d /tmp/release/source
 
       - name: Synchronize main branch
         run: |
@@ -41,7 +41,7 @@ jobs:
             echo "No changes to sync on main"
             exit 0
           fi
-          git commit -m "推荐刊例新增新年春节特刊并改为一排两期，同步最新源码"
+          git commit -m "同步12月7日起全部公网积压至70ea233：17达人团与代理商带货状态"
           git push origin HEAD:main
 
   sync-pages:
@@ -58,11 +58,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release
           curl -fL --retry 3 \
-            -o /tmp/release/pages-overlay-20261203-v3.zip \
-            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261203.3/pages-overlay-20261203-v3.zip
-          echo "a5185b0b136ca42e720fe9d2655374682419dc0b57fa810b8eb142d25352743a  /tmp/release/pages-overlay-20261203-v3.zip" | sha256sum --check
+            -o /tmp/release/pages-overlay-20261209-v1.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261209.1/pages-overlay-20261209-v1.zip
+          echo "c618ae8df16f2d4d01da8e761cf590d6ee6c4a8c0d7ce942fc3aba58758556e6  /tmp/release/pages-overlay-20261209-v1.zip" | sha256sum --check
           mkdir -p /tmp/release/pages
-          unzip -q -o /tmp/release/pages-overlay-20261203-v3.zip -d /tmp/release/pages
+          unzip -q -o /tmp/release/pages-overlay-20261209-v1.zip -d /tmp/release/pages
 
       - name: Publish GitHub Pages branch
         run: |
