@@ -2387,11 +2387,136 @@ footer {
   font-size: 14px;
   letter-spacing: 0.06em;
 }
-/* 节点横幅移除按钮与装饰后收紧纵向留白 */
+/* 节点横幅海报化：左侧保留信息，右侧用日历光环与节点标签形成营销海报感。 */
 .module-banner.hero.banner-node {
-  min-height: auto;
-  padding-top: 24px;
-  padding-bottom: 24px;
+  min-height: 260px;
+  padding: 34px 38px;
+  align-items: center;
+  background: radial-gradient(
+      circle at 82% 18%,
+      rgba(45, 212, 245, 0.22),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 68% 88%,
+      rgba(96, 122, 255, 0.18),
+      transparent 38%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(11, 57, 120, 0.96),
+      rgba(5, 27, 62, 0.98) 56%,
+      rgba(9, 70, 108, 0.92)
+    );
+  border-color: rgba(79, 210, 255, 0.34);
+}
+.module-banner.hero.banner-node::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      rgba(103, 232, 249, 0.08) 1px,
+      transparent 1px
+    ), linear-gradient(90deg, rgba(103, 232, 249, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(90deg, transparent, #000 48%, transparent 92%);
+  pointer-events: none;
+}
+.module-banner.hero.banner-node::after {
+  width: 430px;
+  height: 430px;
+  right: 4%;
+  top: -34%;
+  background: radial-gradient(circle, rgba(62, 224, 255, 0.18), transparent 62%);
+}
+.banner-node .hero-copy {
+  max-width: calc(100% - 340px);
+}
+.node-poster-art {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid rgba(103, 232, 249, 0.26);
+  border-radius: 24px;
+  background: linear-gradient(
+      145deg,
+      rgba(37, 125, 211, 0.3),
+      rgba(7, 31, 72, 0.62)
+    ), rgba(7, 31, 72, 0.58);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 46px
+    rgba(0, 12, 36, 0.34);
+  backdrop-filter: blur(12px);
+}
+.node-poster-core {
+  position: relative;
+  display: flex;
+  min-height: 138px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid rgba(92, 214, 255, 0.22);
+  border-radius: 20px;
+  color: #7ce7ff;
+  background: radial-gradient(
+    circle,
+    rgba(37, 178, 232, 0.18),
+    rgba(10, 49, 96, 0.24)
+  );
+}
+.node-poster-core::before,
+.node-poster-core::after {
+  content: '';
+  position: absolute;
+  border: 1px solid rgba(90, 225, 255, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.node-poster-core::before {
+  width: 118px;
+  height: 118px;
+}
+.node-poster-core::after {
+  width: 154px;
+  height: 154px;
+  border-style: dashed;
+  border-color: rgba(117, 148, 255, 0.28);
+}
+.node-poster-core span {
+  color: #d9f7ff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.node-poster-moments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.node-poster-moments span {
+  padding: 10px 8px;
+  border: 1px solid rgba(95, 183, 255, 0.24);
+  border-radius: 12px;
+  color: #cbeaff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  background: rgba(16, 83, 147, 0.28);
+}
+@media (max-width: 960px) {
+  .module-banner.hero.banner-node {
+    padding: 26px 24px;
+  }
+  .banner-node .hero-copy {
+    max-width: 100%;
+  }
+  .node-poster-art {
+    display: none;
+  }
 }
 
 .usage-monitor {

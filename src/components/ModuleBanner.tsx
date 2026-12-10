@@ -148,12 +148,25 @@ export function ModuleBanner({
           </div>
         )}
       </div>
-      {module !== 'node' ? (
+      {module === 'node' ? (
+        <div className="node-poster-art" aria-hidden="true">
+          <div className="node-poster-core">
+            <CalendarDays size={58} strokeWidth={1.35} />
+            <span>4 大营销节点</span>
+          </div>
+          <div className="node-poster-moments">
+            <span>双11</span>
+            <span>双12</span>
+            <span>跨年</span>
+            <span>圣诞</span>
+          </div>
+        </div>
+      ) : (
         <div className="module-decoration" aria-hidden="true">
           <Icon size={76} strokeWidth={1.2} />
           <span>{info.detail}</span>
         </div>
-      ) : null}
+      )}
     </section>
   );
 }
