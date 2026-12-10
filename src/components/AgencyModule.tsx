@@ -79,6 +79,7 @@ const price = (value: string | null | undefined) => {
     : display(value);
 };
 // 「星图达人抖音昵称」与第二列达人昵称重复，不再展示。
+// 「标签」「达人粉段」分别与左侧「内容标签」「粉丝量级」重复，不再展示。
 const extraHeaders = enrichment.headers.filter(
   header =>
     ![
@@ -86,6 +87,8 @@ const extraHeaders = enrichment.headers.filter(
       '植入视频报价',
       '定制视频报价',
       '星图达人抖音昵称',
+      '标签',
+      '达人粉段',
     ].includes(header),
 );
 const xingtuProfile = (id: string) =>
