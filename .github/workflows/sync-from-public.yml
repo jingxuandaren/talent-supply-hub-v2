@@ -24,11 +24,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release
           curl -fL --retry 3 \
-            -o /tmp/release/source-overlay-20261209-v1.zip \
-            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261209.1/source-overlay-20261209-v1.zip
-          echo "8518f11acf77e0d496f9177519b7cdd67a4a7bbea96dada111c64274c4bea93c  /tmp/release/source-overlay-20261209-v1.zip" | sha256sum --check
+            -o /tmp/release/source-overlay-20261210-v1.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261210.1/source-overlay-20261210-v1.zip
+          echo "68d3499b74f980a297fb54ed19793eb9c8ad0a31b63ba8632e43284225a56487  /tmp/release/source-overlay-20261210-v1.zip" | sha256sum --check
           mkdir -p /tmp/release/source
-          unzip -q -o /tmp/release/source-overlay-20261209-v1.zip -d /tmp/release/source
+          unzip -q -o /tmp/release/source-overlay-20261210-v1.zip -d /tmp/release/source
 
       - name: Synchronize main branch
         run: |
@@ -41,7 +41,7 @@ jobs:
             echo "No changes to sync on main"
             exit 0
           fi
-          git commit -m "同步12月7日起全部公网积压至70ea233：17达人团与代理商带货状态"
+          git commit -m "美化营销节点横幅，同步13bd60b最新源码"
           git push origin HEAD:main
 
   sync-pages:
@@ -58,11 +58,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release
           curl -fL --retry 3 \
-            -o /tmp/release/pages-overlay-20261209-v1.zip \
-            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261209.1/pages-overlay-20261209-v1.zip
-          echo "c618ae8df16f2d4d01da8e761cf590d6ee6c4a8c0d7ce942fc3aba58758556e6  /tmp/release/pages-overlay-20261209-v1.zip" | sha256sum --check
+            -o /tmp/release/pages-overlay-20261210-v1.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261210.1/pages-overlay-20261210-v1.zip
+          echo "004a217516464431babff5406c20a0828b7b2641e56b0626b9a5516f6c16d0aa  /tmp/release/pages-overlay-20261210-v1.zip" | sha256sum --check
           mkdir -p /tmp/release/pages
-          unzip -q -o /tmp/release/pages-overlay-20261209-v1.zip -d /tmp/release/pages
+          unzip -q -o /tmp/release/pages-overlay-20261210-v1.zip -d /tmp/release/pages
 
       - name: Publish GitHub Pages branch
         run: |
@@ -79,14 +79,10 @@ jobs:
           fi
           rsync -a /tmp/release/pages/ "$tmpdir/site/"
           git -C "$tmpdir/site" rm -q --ignore-unmatch \
-            static/css/main.6de6ffc23c.css \
-            static/js/async/page.707ffb70f2.js \
-            static/js/async/page.707ffb70f2.js.LICENSE.txt \
-            static/js/async/page.707ffb70f2.js.map \
-            static/css/main.1a6f5c04dc.css \
-            static/js/async/page.0ed6c6f943.js \
-            static/js/async/page.0ed6c6f943.js.LICENSE.txt \
-            static/js/async/page.0ed6c6f943.js.map
+            static/css/main.47bfb32a67.css \
+            static/js/async/page.653c30e5cb.js \
+            static/js/async/page.653c30e5cb.js.LICENSE.txt \
+            static/js/async/page.653c30e5cb.js.map
           touch "$tmpdir/site/.nojekyll"
           cd "$tmpdir/site"
           git config user.name "github-actions[bot]"
