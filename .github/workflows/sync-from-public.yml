@@ -24,11 +24,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release
           curl -fL --retry 3 \
-            -o /tmp/release/source-overlay-20261210-v2.zip \
-            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261210.2/source-overlay-20261210-v2.zip
-          echo "2f662201e0eaed14b9e9e43f496a269aa0f34db1ef37b6a05d2268b7fdf0d18b  /tmp/release/source-overlay-20261210-v2.zip" | sha256sum --check
+            -o /tmp/release/source-overlay-20261211.1.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261211.1/source-overlay-20261211.1.zip
+          echo "35a384ba4cbedb7ab7155d7aa21c70f67cedef603476a3284fb458d32b85bd25  /tmp/release/source-overlay-20261211.1.zip" | sha256sum --check
           mkdir -p /tmp/release/source
-          unzip -q -o /tmp/release/source-overlay-20261210-v2.zip -d /tmp/release/source
+          unzip -q -o /tmp/release/source-overlay-20261211.1.zip -d /tmp/release/source
 
       - name: Synchronize main branch
         run: |
@@ -41,7 +41,7 @@ jobs:
             echo "No changes to sync on main"
             exit 0
           fi
-          git commit -m "删除代理商表格重复标签与粉段列，同步d2678c7最新源码"
+          git commit -m "æ´æ°æè¡ç§æ®è¾¾äººå¢å°é¢ï¼åæ­¥6b550e0ææ°æºç "
           git push origin HEAD:main
 
   sync-pages:
@@ -58,11 +58,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release
           curl -fL --retry 3 \
-            -o /tmp/release/pages-overlay-20261210-v2.zip \
-            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261210.2/pages-overlay-20261210-v2.zip
-          echo "d9a450723e4b07f1f8101014519925cdb55c80a0819be8eb45eb9f0a075d388c  /tmp/release/pages-overlay-20261210-v2.zip" | sha256sum --check
+            -o /tmp/release/pages-overlay-20261211.1.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261211.1/pages-overlay-20261211.1.zip
+          echo "33465b4387a6ab659b4d47d5405adb47afa2dd7aa55ba2c077bace9c04b4001f  /tmp/release/pages-overlay-20261211.1.zip" | sha256sum --check
           mkdir -p /tmp/release/pages
-          unzip -q -o /tmp/release/pages-overlay-20261210-v2.zip -d /tmp/release/pages
+          unzip -q -o /tmp/release/pages-overlay-20261211.1.zip -d /tmp/release/pages
 
       - name: Publish GitHub Pages branch
         run: |
@@ -79,9 +79,8 @@ jobs:
           fi
           rsync -a /tmp/release/pages/ "$tmpdir/site/"
           git -C "$tmpdir/site" rm -q --ignore-unmatch \
-            static/js/async/824.568e5dcd72.js \
-            static/js/async/824.0dbecd0b28.js \
-            static/js/async/824.0dbecd0b28.js.map
+            static/js/async/page.c10b69679a.js \
+            static/js/async/page.c10b69679a.js.LICENSE.txt
           touch "$tmpdir/site/.nojekyll"
           cd "$tmpdir/site"
           git config user.name "github-actions[bot]"
@@ -91,5 +90,5 @@ jobs:
             echo "No changes to sync on gh-pages"
             exit 0
           fi
-          git commit -m "发布代理商表格去重列后的公网页面"
+          git commit -m "åå¸æè¡ç§æ®è¾¾äººå¢æ°å°é¢çå¬ç½é¡µé¢"
           git push origin HEAD:gh-pages
