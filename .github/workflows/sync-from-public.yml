@@ -41,7 +41,7 @@ jobs:
             echo "No changes to sync on main"
             exit 0
           fi
-          git commit -m "æ´æ°æè¡ç§æ®è¾¾äººå¢å°é¢ï¼åæ­¥6b550e0ææ°æºç "
+          git commit -m "Sync latest 6b550e0 source for team travel cover"
           git push origin HEAD:main
 
   sync-pages:
@@ -90,5 +90,5 @@ jobs:
             echo "No changes to sync on gh-pages"
             exit 0
           fi
-          git commit -m "åå¸æè¡ç§æ®è¾¾äººå¢æ°å°é¢çå¬ç½é¡µé¢"
+          git commit -m "Publish team travel cover page update"
           git push origin HEAD:gh-pages
