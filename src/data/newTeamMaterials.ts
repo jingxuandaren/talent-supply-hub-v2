@@ -5,7 +5,7 @@ import ingredientsCover from '../assets/team-ingredients-cover.jpg';
 import instoreCover from '../assets/team-instore-cover.png';
 import parameterCover from '../assets/team-parameter-cover.png';
 import shortLiveCover from '../assets/team-short-live-cover.png';
-import travelCover from '../assets/team-travel-cover.jpg';
+import travelCover from '../assets/team-travel-cover-2026.png';
 import wardrobeCover from '../assets/team-wardrobe-cover.png';
 import worldCover from '../assets/team-world-cover.png';
 
@@ -98,9 +98,11 @@ export const NEW_TEAM_MATERIALS = [
     statusLabel: 'NEW',
     docUrl: 'https://bytedance.larkoffice.com/wiki/Zk8awWtqeiOh2JkGRN3cU1NZnyZ',
     coverImage: travelCover,
-    coverAlt: '旅行科普达人团真实文档封面：雪山、地图与指南针的旅行探索主视觉',
+    coverAlt:
+      '旅行科普达人团真实文档封面：2026 巨量星图横幅（看懂目的地，做对出行决策）旅行探索主视觉',
     wideCover: true,
-    wideCoverAspectRatio: 16 / 3,
+    // 新封面原图为 807×111（≈7.27:1），需要放宽比例避免 16/3 裁切到标题文字。
+    wideCoverAspectRatio: 269 / 37,
     docSummary: {
       subtitle: '已发布资料：项目总览',
       bullets: [
