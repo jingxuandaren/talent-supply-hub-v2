@@ -1321,6 +1321,101 @@ main {
   line-height: 1.5;
 }
 
+.team-guide {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 18px 0 16px;
+}
+
+.team-guide-col {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(8, 38, 77, 0.68);
+}
+
+.team-guide-col h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.team-guide-col p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.team-guide-col p a {
+  margin: 0 2px;
+  color: #4cd9f7;
+}
+
+.team-guide-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(91, 176, 255, 0.24);
+  background: rgba(1, 13, 31, 0.42);
+}
+
+.team-handbook-tag {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(55, 197, 246, 0.4);
+  background: rgba(27, 151, 217, 0.14);
+  color: #45d8ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.team-grid-heading {
+  margin: 28px 0 18px;
+}
+
+.team-grid-heading h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -.02em;
+}
+
+.team-handbook-tag:hover {
+  border-color: rgba(49, 216, 245, 0.55);
+  background: rgba(49, 216, 245, 0.12);
+}
+
+.team-handbook-embed {
+  margin-top: 12px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(91, 176, 255, 0.24);
+  background: rgba(1, 13, 31, 0.42);
+}
+
+.team-handbook-frame {
+  display: block;
+  width: 100%;
+  height: min(76vh, 820px);
+  border: 0;
+  background: #fff;
+}
+
+@media (min-width: 960px) {
+  .team-guide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .team-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -1781,7 +1876,8 @@ footer {
 
 /* 行业 / 代理商模块横幅：整体使用设计图，去掉原渐变容器的内边距与最小高度，图片按原比例自适应。 */
 .module-banner.banner-industry-image,
-.module-banner.banner-ai-image {
+.module-banner.banner-ai-image,
+.module-banner.banner-team-image {
   display: block;
   min-height: 0;
   padding: 0;
@@ -1791,7 +1887,8 @@ footer {
   border-color: rgba(54, 157, 238, 0.18);
 }
 .module-banner.banner-industry-image::after,
-.module-banner.banner-ai-image::after {
+.module-banner.banner-ai-image::after,
+.module-banner.banner-team-image::after {
   content: none;
 }
 .module-banner-image {
@@ -2664,6 +2761,27 @@ footer {
 /* ===== 同排等高配对：衣橱有答案 × 优质成分研究院（两张 wideCover 卡）=====
    数据顺序保证二者在桌面双列栅格中相邻并落在同一行；
    此处显式锁定跨度与封面高度，避免后续通用规则调整导致错排或封面不等高。 */
+.team-card-full-width {
+  grid-column: span 12;
+}
+
+.team-card-full-width .team-cover {
+  height: auto;
+  background: transparent;
+}
+
+.team-card-full-width .team-cover-fill {
+  display: none;
+}
+
+.team-card-full-width .team-cover-main {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  padding: 0;
+}
+
 .team-card-wide-pair .team-cover {
   height: auto;
   background: transparent;

@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import agencyBannerImage from '../assets/agency-banner-20261209.jpeg';
 import industryBannerImage from '../assets/industry-hero-banner-20261202.png';
+import teamBannerImage from '../assets/team-banner-20261215.png';
 
 export type ModuleKey =
   | 'industry'
@@ -62,7 +63,7 @@ const introductions = {
     kicker: 'CREATOR TEAMS · 协同供给',
     title: '达人组团，放大品牌声量',
     description:
-      '按营销场景组合达人矩阵，当前共 17 个达人团，15 个已上线资料的达人团标注 NEW，其余保持「敬请期待」；已补充可查看的真实资料将提供文档入口。',
+      '按营销场景组合达人矩阵，当前共 17 个达人团，16 个已上线资料的达人团标注 NEW，其余保持「敬请期待」；已补充可查看的真实资料将提供文档入口。',
     action: '查看 17 个达人团',
     secondary: '先浏览行业达人',
     target: 'industry',
@@ -116,6 +117,21 @@ export function ModuleBanner({
           className="module-banner-image"
           src={agencyBannerImage}
           alt="代理商使用模块蓝色科技横幅"
+        />
+      </section>
+    );
+  }
+  // 达人团模块横幅：整体使用设计图，移除旧装饰与按钮。
+  if (module === 'team') {
+    return (
+      <section
+        className="hero module-banner banner-team-image enter"
+        aria-label="达人团模块介绍"
+      >
+        <img
+          className="module-banner-image"
+          src={teamBannerImage}
+          alt="达人团供给模块横幅"
         />
       </section>
     );

@@ -3,8 +3,10 @@ import educationCover from '../assets/team-education-cover.jpg';
 import familyCover from '../assets/team-family-cover.png';
 import ingredientsCover from '../assets/team-ingredients-cover.jpg';
 import instoreCover from '../assets/team-instore-cover.png';
+import interviewCover from '../assets/team-interview-cover.png';
 import parameterCover from '../assets/team-parameter-cover.png';
 import shortLiveCover from '../assets/team-short-live-cover.png';
+import techCover from '../assets/team-tech-cover.png';
 import travelCover from '../assets/team-travel-cover-2026.png';
 import wardrobeCover from '../assets/team-wardrobe-cover.png';
 import worldCover from '../assets/team-world-cover.png';
@@ -14,6 +16,27 @@ import worldCover from '../assets/team-world-cover.png';
 // 排序说明：wideCover 卡两两相邻放置，桌面双列栅格下自然落在同一行——
 // 第一行为优质参数研究院 × 世界有点意思全球视野知识达人团，其后旅行科普 × 乐活育才同样相邻同排。
 export const NEW_TEAM_MATERIALS = [
+  {
+    // 单独占一行的通栏卡片（fullWidth），放在达人团供给标题下方首位。
+    name: '2026巨量星图「深度访谈达人团」',
+    statusLabel: 'NEW',
+    docUrl: 'https://bytedance.larkoffice.com/wiki/La6swd9tgioWn6kL02Kc0NIpnvc',
+    formUrl:
+      'https://bytedance.larkoffice.com/share/base/form/shrcnJxAs3ryRB7rINcaLwxwc8o',
+    coverImage: interviewCover,
+    coverAlt:
+      '深度访谈达人团真实文档封面：巨量星图 5:1 手绘横幅，主标题「深度访谈达人团」与副标「让品牌被理解，让信任有来由」，右侧呈现人物成长（情感连接）、商业洞察（商业认知）、垂类专家（专业信任）三类访谈场景插画',
+    wideCover: true,
+    fullWidth: true,
+    docSummary: {
+      subtitle: '已发布资料：项目总览',
+      bullets: [
+        '核心定位：聊透真实问题，让品牌被理解、让信任有依据，围绕情感连接、商业认知、专业信任三类品牌需求，整合人物成长、商业洞察、垂类专家 3 类访谈达人（总资源超 400 位），提供 6 种内容玩法，可单团或组合合作',
+        '节点与行业：覆盖双旦／跨年、CNY／年货节、38 三大营销节点，适配美妆日化、食饮健康、母婴、教育、金融行业，承接深度人物对谈、生活文化漫谈、商业人物对谈、品牌故事访谈、健康顾虑答疑、成分与标准深访 6 种玩法',
+        '合作与报名：支持星图指派任务及短直任务下单，先填写《深度访谈达人团商机进展提报表》再到星图官网达人团下单；精选达人报名制要求指派一口价预算 100 万以上锁单，激励为赠款后置返还及流量激励',
+      ],
+    },
+  },
   {
     name: '2026巨量星图「优质参数研究院」',
     statusLabel: 'NEW',
@@ -133,17 +156,18 @@ export const NEW_TEAM_MATERIALS = [
     },
   },
   {
-    name: '2026巨量星图「种收有道 · 短直达人团」',
+    name: '2026巨量星图美妆行业「优质成分研究院」',
     statusLabel: 'NEW',
-    docUrl: 'https://bytedance.larkoffice.com/wiki/U5Vuw7A77iFdLfkxXpecRz4VnEb',
-    coverImage: shortLiveCover,
-    coverAlt: '种收有道 · 短直达人团真实文档封面',
+    docUrl: 'https://bytedance.larkoffice.com/wiki/Zc2Iwm3LCi7V26klHmscqRmBn4e',
+    coverImage: ingredientsCover,
+    coverAlt: '优质成分研究院达人团真实文档封面',
+    wideCover: true,
     docSummary: {
       subtitle: '已发布资料：项目总览',
       bullets: [
-        '核心链路：短视频种草 + 直播承接 + 内容复投，形成从被看见到被购买的内容阵地',
-        '覆盖行业：美妆、食品、母婴、3C、家居、运动、宠物等多行业达人供给',
-        '适配目标：新品上市、爆品放量、货架促销与长效经营，支持声量包、转化包及全链路包',
+        '核心定位：聚合成分解析、功效观察与理性表达的美妆达人，以科学护肤建立产品信任',
+        '四大方向：成分溯源、专业解析、长周期功效观测、肤质适配判断',
+        '覆盖行业：功效护肤、彩妆、防晒、个护洗护，面向成分党、功效护肤用户及敏感肌等人群',
       ],
     },
   },
@@ -167,18 +191,17 @@ export const NEW_TEAM_MATERIALS = [
     },
   },
   {
-    name: '2026巨量星图美妆行业「优质成分研究院」',
+    name: '2026巨量星图「种收有道 · 短直达人团」',
     statusLabel: 'NEW',
-    docUrl: 'https://bytedance.larkoffice.com/wiki/Zc2Iwm3LCi7V26klHmscqRmBn4e',
-    coverImage: ingredientsCover,
-    coverAlt: '优质成分研究院达人团真实文档封面',
-    wideCover: true,
+    docUrl: 'https://bytedance.larkoffice.com/wiki/U5Vuw7A77iFdLfkxXpecRz4VnEb',
+    coverImage: shortLiveCover,
+    coverAlt: '种收有道 · 短直达人团真实文档封面',
     docSummary: {
       subtitle: '已发布资料：项目总览',
       bullets: [
-        '核心定位：聚合成分解析、功效观察与理性表达的美妆达人，以科学护肤建立产品信任',
-        '四大方向：成分溯源、专业解析、长周期功效观测、肤质适配判断',
-        '覆盖行业：功效护肤、彩妆、防晒、个护洗护，面向成分党、功效护肤用户及敏感肌等人群',
+        '核心链路：短视频种草 + 直播承接 + 内容复投，形成从被看见到被购买的内容阵地',
+        '覆盖行业：美妆、食品、母婴、3C、家居、运动、宠物等多行业达人供给',
+        '适配目标：新品上市、爆品放量、货架促销与长效经营，支持声量包、转化包及全链路包',
       ],
     },
   },
@@ -194,6 +217,29 @@ export const NEW_TEAM_MATERIALS = [
         '核心定位：专业背景与真实育儿、养宠经验结合，建立权威可信赖的种草内容',
         '核心人群：0—12岁婴童家庭决策人及猫狗家庭喂养决策人，覆盖婴童食品、洗护、用品、服饰及宠物食品等',
         '营销与合作：Y26-Q4，支持口碑种草、节庆种草、选购与复购转化；星图直充合作20万元起',
+      ],
+    },
+  },
+  {
+    // 追加在已发布组尾部：不扰动既有首行（优质参数研究院 × 世界有点意思）与旅行科普 × 乐活育才等配对排序。
+    name: '2026巨量星图「懂科技的朋友」科技新知精选达人团',
+    statusLabel: 'NEW',
+    docUrl: 'https://bytedance.larkoffice.com/wiki/FN6twy4CXiHAZjkh549c9gfvnYe',
+    // 文档内「一键报名」指向《26年Q4精选达人合作企划-客户报名表（仅对直客）》，权限仅对直客开放。
+    formUrl:
+      'https://bytedance.larkoffice.com/wiki/WKAZw5n4niYPvJkVGo1cGTnUnTe',
+    formLabel: '客户报名（仅对直客）',
+    coverImage: techCover,
+    coverAlt:
+      '懂科技的朋友科技新知精选达人团真实文档封面：蓝色科技空间超宽横幅，呈现前沿科技深度解读、优质内容精准触达、达人矩阵共创价值',
+    // 真实 docx cover 为 3434×686（≈5:1）带标题文字横幅，按原图比例 contain 完整含入，不裁切文字。
+    wideCover: true,
+    docSummary: {
+      subtitle: '已发布资料：合作方案（对外版）',
+      bullets: [
+        '核心定位：把前沿科技讲成用户看得懂、愿意转、能种草的日常内容，围绕手机数码、智能家电、AI 应用、汽车、机器人与前沿硬科技，联动硬核测评、真实体验、创意应用、前沿科普四类达人形成内容矩阵',
+        '活动周期与行业：2026年12月1日—2027年1月31日，适配手机数码、智能家电、AI 应用、汽车等行业，可按新品发布、节点大促、行业展会与 AI 热点分阶段排布达人',
+        '合作与报名：支持单条定制、场景植入、深度栏目共创及线下探展与发布会合作，设 200w／100w／50w 三档星图直充席位且需 100% 采买刊例内达人；一键报名仅对直客，锁单须经星图 IP 线上 OA 审批通过',
       ],
     },
   },

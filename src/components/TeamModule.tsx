@@ -1,10 +1,12 @@
 import { NEW_TEAM_MATERIALS } from '@/data/newTeamMaterials';
 import { ArrowUpRight, BookOpen, UsersRound } from 'lucide-react';
 import autoTeamHero from '../assets/team-auto-cover.png';
+import teamEntryGuideImage from '../assets/team-entry-guide.png';
 import goodsDecisionTeamHero from '../assets/team-goods-decision-cover.png';
 import lifeDramaTeamHero from '../assets/team-life-drama-cover.png';
 import newYearTeamHero from '../assets/team-newyear-cover.png';
 import potentialTeamHero from '../assets/team-potential-cover.png';
+import teamUsageGuideImage from '../assets/team-usage-guide.png';
 
 type TeamSpec = {
   name: string;
@@ -20,6 +22,8 @@ type TeamSpec = {
   // 宽封面等高填满：为同一行的宽卡指定统一的封面容器宽高比（aspect-ratio），
   // 配对封面图本身处理为相同比例后 cover 填满，等高且无留白（例：旅行科普 × 乐活育才）。
   wideCoverAspectRatio?: number;
+  // 通栏卡片：单独占一整行（span 12），不参与双列配对。
+  fullWidth?: boolean;
   docSummary?: {
     subtitle: string;
     bullets: string[];
@@ -109,7 +113,6 @@ const TEAMS: TeamSpec[] = [
   { name: '2026巨量星图「优质参数研究院」', statusLabel: '敬请期待' },
   { name: '2026巨量星图「种收有道·短直达人团」', statusLabel: '敬请期待' },
   { name: '2026巨量星图「旅行科普」达人团', statusLabel: '敬请期待' },
-  { name: '目2026巨量星图服饰行业「创意营销」达人团', statusLabel: '敬请期待' },
   {
     name: '2026巨量星图服饰行业「婴童权威种草」达人团',
     statusLabel: '敬请期待',
@@ -126,18 +129,59 @@ const DISPLAY_TEAMS: TeamSpec[] = [
   ...TEAMS.filter(team => !publishedNames.has(normalizeTeamName(team.name))),
 ];
 
+const TEAM_HANDBOOK_URL =
+  'https://bytedance.larkoffice.com/docx/IclUdJa81oZM3Fx9fpecWYn0nMe?from=from_copylink';
+
 export function TeamModule() {
   return (
     <section id="module-content" className="content-section enter team-module">
       <div className="section-heading">
         <div>
           <span className="eyebrow">MODULE · 04</span>
-          <h2>达人团供给</h2>
-          <p>
-            共 17 个达人团，已上线资料的达人团标注
-            NEW，并提供文档入口；其余保持「敬请期待」状态。
-          </p>
+          <h2>产品功能入口及使用指引</h2>
         </div>
+      </div>
+
+      <div className="team-guide" aria-label="精选达人团功能入口与使用指引">
+        <div className="team-guide-col">
+          <h3>功能入口</h3>
+          <p>
+            登录
+            <a href="https://www.xingtu.cn/" target="_blank" rel="noreferrer">
+              巨量星图平台
+            </a>
+            ，从「找活动」进入「精选达人团」，从顶部导航「找活动」进入「精选达人团」。
+            上线首日，客户首次登录会看到「精选达人团全新上线」的引导气泡，可直接点击进入。
+          </p>
+          <img
+            className="team-guide-image"
+            src={teamEntryGuideImage}
+            alt="精选达人团全新上线引导气泡"
+          />
+        </div>
+
+        <div className="team-guide-col">
+          <h3>使用指引</h3>
+          <img
+            className="team-guide-image"
+            src={teamUsageGuideImage}
+            alt="精选达人团使用指引"
+          />
+        </div>
+      </div>
+
+      <a
+        className="team-handbook-tag"
+        href={TEAM_HANDBOOK_URL}
+        target="_blank"
+        rel="noreferrer"
+      >
+        点击进入-【巨量星图】精选达人团产品手册（对外版）{' '}
+        <ArrowUpRight size={14} />
+      </a>
+
+      <div className="team-grid-heading">
+        <h2>达人团供给</h2>
       </div>
 
       <div className="team-grid">
@@ -149,11 +193,13 @@ export function TeamModule() {
             <article
               key={team.name}
               className={
-                team.wideCover
-                  ? fixedWideCover
-                    ? 'team-card team-card-wide-pair team-card-wide-pair-fixed'
-                    : 'team-card team-card-wide-pair'
-                  : 'team-card'
+                team.fullWidth
+                  ? 'team-card team-card-full-width'
+                  : team.wideCover
+                    ? fixedWideCover
+                      ? 'team-card team-card-wide-pair team-card-wide-pair-fixed'
+                      : 'team-card team-card-wide-pair'
+                    : 'team-card'
               }
             >
               <header className="team-card-head">

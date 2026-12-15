@@ -146,7 +146,6 @@ export function AgencyModule() {
       '定制报价(元)',
       '抖音主页',
       '星图主页',
-      '行业',
       '近30天是否带货',
       '近1年是否带货',
       '粉丝量级',
@@ -162,7 +161,6 @@ export function AgencyModule() {
         sourceValue(id, '定制视频报价') ?? '',
         douyinProfile(id) ?? '',
         xingtuProfile(id),
-        r.industry,
         getCommerceStatus(id, '30d'),
         getCommerceStatus(id, '1y'),
         r.fans,
@@ -274,7 +272,6 @@ export function AgencyModule() {
                   '定制报价',
                   '抖音主页',
                   '星图主页',
-                  '行业',
                   '近30天是否带货',
                   '近1年是否带货',
                   '粉丝量级',
@@ -329,7 +326,6 @@ export function AgencyModule() {
                       星图主页 ↗
                     </a>
                   </td>
-                  <td className="p-3">{display(r.industry)}</td>
                   <td className="p-3">{getCommerceStatus(r.id, '30d')}</td>
                   <td className="p-3">{getCommerceStatus(r.id, '1y')}</td>
                   <td className="p-3">{r.fans}</td>
