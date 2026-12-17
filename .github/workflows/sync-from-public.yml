@@ -24,11 +24,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release
           curl -fL --retry 3 \
-            -o /tmp/release/source-overlay-v20261215.2.zip \
-            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261215.2/source-overlay-v20261215.2.zip
-          echo "7aa6c2aff9687541ff3851114124770951bb64e483ab8ff6089561099434ed1d  /tmp/release/source-overlay-v20261215.2.zip" | sha256sum --check
+            -o /tmp/release/source-overlay-v20261217.1.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261217.1/source-overlay-v20261217.1.zip
+          echo "5daf212b49faf06da98c7c82dfcb94ff2031de82ace1db427c6b636055b7f80d  /tmp/release/source-overlay-v20261217.1.zip" | sha256sum --check
           mkdir -p /tmp/release/source
-          unzip -q -o /tmp/release/source-overlay-v20261215.2.zip -d /tmp/release/source
+          unzip -q -o /tmp/release/source-overlay-v20261217.1.zip -d /tmp/release/source
 
       - name: Synchronize main branch
         run: |
@@ -41,7 +41,7 @@ jobs:
             echo "No changes to sync on main"
             exit 0
           fi
-          git commit -m "chore: sync source overlay v20261215.2 (b2f1787)"
+          git commit -m "chore: sync source overlay v20261217.1 (7cf0b53)"
           git push origin HEAD:main
 
   sync-pages:
@@ -58,11 +58,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/release
           curl -fL --retry 3 \
-            -o /tmp/release/pages-full-v20261215.2.zip \
-            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261215.2/pages-full-v20261215.2.zip
-          echo "9e6047e134d75f19dcd63ff676ddc02bfe1cd2ebf65083ec08ca22593ad89532  /tmp/release/pages-full-v20261215.2.zip" | sha256sum --check
+            -o /tmp/release/pages-full-v20261217.1.zip \
+            https://github.com/jingxuandaren/talent-supply-hub-v2/releases/download/v20261217.1/pages-full-v20261217.1.zip
+          echo "922de2605021821bb8581f966423a291fde9b466d930002641cc592c1f087968  /tmp/release/pages-full-v20261217.1.zip" | sha256sum --check
           mkdir -p /tmp/release/pages
-          unzip -q -o /tmp/release/pages-full-v20261215.2.zip -d /tmp/release/pages
+          unzip -q -o /tmp/release/pages-full-v20261217.1.zip -d /tmp/release/pages
 
       - name: Publish GitHub Pages branch (full replace)
         run: |
@@ -80,5 +80,5 @@ jobs:
             echo "No changes to sync on gh-pages"
             exit 0
           fi
-          git commit -m "chore: publish full pages v20261215.2 (build b2f1787)"
+          git commit -m "chore: publish full pages v20261217.1 (build 7cf0b53)"
           git push origin HEAD:gh-pages
